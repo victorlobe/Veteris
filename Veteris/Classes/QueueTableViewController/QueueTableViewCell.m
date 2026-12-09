@@ -24,6 +24,7 @@
         // App Cell image background
         UIImageView *background = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, self.frame.size.width, height+1)];
         background.image = [UIImage imageNamed:@"AppCellBG.png"];
+        background.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleBottomMargin;
 
         // App Image
         appImageView = [[UIImageView alloc] initWithFrame:CGRectMake(7, 8, 64, 64)];
