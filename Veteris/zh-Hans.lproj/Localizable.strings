@@ -39,6 +39,7 @@
 "OK" = "OK";
 "FailedToLoadContent" = "无法加载内容！";
 "ServerContactError" = "无法联系服务器！";
+"ServerStarting" = "Veteris 服务器正在重启。服务器就绪后，内容会自动加载。";
 "RemoveFromQueue" = "从队列中移除";
 "Retry" = "重试";
 "Resume" = "继续";
@@ -202,3 +203,6 @@ NoErrorDetailsAvailable = "未记录诊断详情。";
 "NoUpdates" = "所有应用均为最新版本。";
 "CheckingForUpdates" = "正在检查更新...";
 "UpdatesCheckFailed" = "无法检查更新。";
+"SnowfallAlertTitle" = "要开启飘雪吗？";
+"SnowfallAlertMessage" = "打开首页标签页时，飘雪可能会让此设备变得很慢。";
+"SnowfallAlertTurnOn" = "开启";

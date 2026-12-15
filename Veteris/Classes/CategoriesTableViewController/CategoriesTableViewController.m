@@ -82,7 +82,7 @@
         errorLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin |
                                       UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleBottomMargin;
     }
-    [VAPISS getMessage:@"listing/categories" completion:^(NSData *data, NSError *error){
+    [VAPISS getContent:@"listing/categories" controller:self completion:^(NSData *data, NSError *error){
         [loadingIndicator destroy];
         loadingIndicator = nil;
         if (error == nil) {
@@ -91,7 +91,6 @@
             [errorLabel removeFromSuperview];
             [self.tableView reloadData];
         } else {
-            alert(NSLocalizedString(@"Oops", nil), NSLocalizedString(@"ServerContactError", nil), 1);
             UIView *errorHost = getDelegate().window.rootViewController.view ?: getDelegate().window;
             errorLabel.center = CGPointMake(CGRectGetMidX(errorHost.bounds), CGRectGetMidY(errorHost.bounds));
             [errorHost addSubview:errorLabel];

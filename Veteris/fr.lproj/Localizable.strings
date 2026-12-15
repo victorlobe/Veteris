@@ -39,6 +39,7 @@
 "OK" = "OK";
 "FailedToLoadContent" = "Impossible de charger le contenu !";
 "ServerContactError" = "Impossible de contacter le serveur !";
+"ServerStarting" = "Le serveur de Veteris redémarre. Le contenu se chargera automatiquement dès que le serveur sera prêt.";
 "RemoveFromQueue" = "Retirer de la file";
 "Retry" = "Réessayer";
 "Resume" = "Reprendre";
@@ -202,3 +203,6 @@ NoErrorDetailsAvailable = "Aucun détail de diagnostic n’a été enregistré."
 "NoUpdates" = "Toutes les apps sont à jour.";
 "CheckingForUpdates" = "Recherche des mises à jour...";
 "UpdatesCheckFailed" = "Impossible de rechercher les mises à jour.";
+"SnowfallAlertTitle" = "Activer la chute de neige ?";
+"SnowfallAlertMessage" = "La chute de neige peut beaucoup ralentir cet appareil lorsque l’onglet Accueil est ouvert.";
+"SnowfallAlertTurnOn" = "Activer";

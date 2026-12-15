@@ -39,6 +39,7 @@
 "OK" = "OK";
 "FailedToLoadContent" = "לא ניתן לטעון את התוכן!";
 "ServerContactError" = "לא ניתן ליצור קשר עם השרת!";
+"ServerStarting" = "השרת של Veteris מופעל מחדש כעת. התוכן ייטען אוטומטית ברגע שהשרת יהיה מוכן.";
 "RemoveFromQueue" = "הסר מהתור";
 "Retry" = "נסה שוב";
 "Resume" = "המשך";
@@ -202,3 +203,6 @@ NoErrorDetailsAvailable = "לא נשמרו פרטי אבחון.";
 "NoUpdates" = "כל היישומים מעודכנים.";
 "CheckingForUpdates" = "מחפש עדכונים...";
 "UpdatesCheckFailed" = "לא ניתן לחפש עדכונים.";
+"SnowfallAlertTitle" = "להפעיל שלג יורד?";
+"SnowfallAlertMessage" = "השלג היורד עלול להאט מאוד את המכשיר כשהכרטיסייה בית פתוחה.";
+"SnowfallAlertTurnOn" = "הפעל";

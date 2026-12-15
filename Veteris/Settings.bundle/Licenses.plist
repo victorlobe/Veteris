@@ -48,6 +48,14 @@
             <key>File</key>
             <string>BBHTTP</string>
         </dict>
+        <dict>
+            <key>Type</key>
+            <string>PSChildPaneSpecifier</string>
+            <key>Title</key>
+            <string>FallingSnow</string>
+            <key>File</key>
+            <string>FallingSnow</string>
+        </dict>
     </array>
     <key>StringsTable</key>
     <string>Root</string>

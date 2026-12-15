@@ -224,6 +224,14 @@
             <false/>
         </dict>
         <dict>
+            <key>Type</key>
+            <string>PSChildPaneSpecifier</string>
+            <key>Title</key>
+            <string>Seasonal</string>
+            <key>File</key>
+            <string>Seasonal</string>
+        </dict>
+        <dict>
             <key>Title</key>
             <string>Performance</string>
             <key>Type</key>

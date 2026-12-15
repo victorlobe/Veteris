@@ -328,6 +328,10 @@ static UIImage *VeterisTintedImage(UIImage *image, UIColor *color) {
         [defaults setBool:YES forKey:@"veteris_home_icon_badge_enabled"];
         changed = YES;
     }
+    if ([VeterisMemoryProfile isSmallMemoryDevice] && [defaults objectForKey:@"veteris_christmas_snowfall"] == nil) {
+        [defaults setBool:NO forKey:@"veteris_christmas_snowfall"];
+        changed = YES;
+    }
     if ([defaults objectForKey:YZDownloadNotificationsEnabledKey] == nil) {
         [defaults setBool:YES forKey:YZDownloadNotificationsEnabledKey];
         changed = YES;

@@ -44,6 +44,7 @@
 - (void)getStatic:(NSString *)path completion:(void (^)(NSData *data, NSError *error))completion;
 - (void)getStatic:(NSString *)path fallbackPath:(NSString *)fallbackPath completion:(void (^)(NSData *data, NSError *error))completion;
 - (void)getMessage:(NSString *)path completion:(void (^)(NSData *data, NSError *error))completion;
+- (void)getContent:(NSString *)path controller:(UIViewController *)controller completion:(void (^)(NSData *data, NSError *error))completion;
 - (void)postMessage:(NSString *)path data:(NSData *)data contentType:(NSString *)contentType completion:(void (^)(NSData *data, NSError *error))completion;
 - (UIImage *)imageFromCache:(NSString *)url;
 - (void)clearMemoryCaches;

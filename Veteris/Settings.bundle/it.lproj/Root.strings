@@ -71,6 +71,15 @@
 "Queue" = "Coda";
 "Home Icon Badge" = "Badge icona Home";
 "Wide News (iPad)" = "Notizie a larghezza intera (iPad)";
+"Seasonal" = "Decorazioni stagionali";
+"Choose which seasonal decorations Veteris shows." = "Scegli quali decorazioni stagionali mostra Veteris.";
+"Christmas" = "Natale";
+"Christmas Decorations" = "Decorazioni natalizie";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "Le decorazioni natalizie compaiono nella scheda Home dal 1° dicembre al 6 gennaio.";
+"Snowfall" = "Nevicata";
+"Stickers" = "Adesivi";
+"New Year" = "Capodanno";
+"Fireworks" = "Fuochi d’artificio";
 "Dev Menu" = "Menu dev";
 "Normal" = "Normale";
 "Notes" = "Note";
@@ -85,7 +94,7 @@
 "Reduced" = "Ridotto";
 "Currently Active" = "Attualmente attivo";
 "Downloads" = "Download";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "Automatico usa tre download con sei connessioni ciascuno in modalità Normale e un download con quattro connessioni in modalità Ridotta. La modifica si applica ai nuovi download, a quelli riprovati e a quelli ripresi.";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "Automatico usa tre download con dieci connessioni ciascuno in modalità Normale e un download con quattro connessioni in modalità Ridotta. La modifica si applica ai nuovi download, a quelli riprovati e a quelli ripresi.";
 "Simultaneous Downloads" = "Download simultanei";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "Numero di app che Veteris scarica contemporaneamente. Gli altri download restano in coda.";
 "Connections per Download" = "Connessioni per download";
@@ -121,3 +130,10 @@
 "Defaults" = "Valori predefiniti";
 "Last Updated" = "Ultimo aggiornamento";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "Il server di Veteris può attivare o disattivare alcune funzioni. Qui sono indicate quelle attive al momento e quando Veteris ha controllato l’ultima volta. Veteris controlla ogni volta che viene aperto o torna in primo piano.";
+"General" = "Generali";
+"About" = "Informazioni";
+"Changelog" = "Changelog";
+"Loading..." = "Caricamento...";
+"The changelog could not be loaded." = "Impossibile caricare il changelog.";
+"Try Again" = "Riprova";
+"Default" = "Predefinito";

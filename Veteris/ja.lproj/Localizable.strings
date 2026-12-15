@@ -39,6 +39,7 @@
 "OK" = "OK";
 "FailedToLoadContent" = "コンテンツを読み込めませんでした！";
 "ServerContactError" = "サーバーに接続できませんでした！";
+"ServerStarting" = "Veterisのサーバーを再起動しています。準備ができ次第、コンテンツが自動的に読み込まれます。";
 "RemoveFromQueue" = "キューから削除";
 "Retry" = "再試行";
 "Resume" = "再開";
@@ -202,3 +203,6 @@ NoErrorDetailsAvailable = "診断情報は記録されていません。";
 "NoUpdates" = "すべてのアプリは最新です。";
 "CheckingForUpdates" = "アップデートを確認中...";
 "UpdatesCheckFailed" = "アップデートを確認できませんでした。";
+"SnowfallAlertTitle" = "雪をオンにしますか？";
+"SnowfallAlertMessage" = "ホームタブを開いている間、雪の表示でこの端末の動作がとても遅くなることがあります。";
+"SnowfallAlertTurnOn" = "オンにする";

@@ -64,6 +64,15 @@
 "Queue" = "قائمة الانتظار";
 "Home Icon Badge" = "شارة أيقونة الرئيسية";
 "Wide News (iPad)" = "أخبار بعرض كامل (iPad)";
+"Seasonal" = "الزينة الموسمية";
+"Choose which seasonal decorations Veteris shows." = "اختر الزينة الموسمية التي يعرضها Veteris.";
+"Christmas" = "عيد الميلاد";
+"Christmas Decorations" = "زينة عيد الميلاد";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "تظهر زينة عيد الميلاد في تبويب الرئيسية من 1 ديسمبر حتى 6 يناير.";
+"Snowfall" = "تساقط الثلج";
+"Stickers" = "الملصقات";
+"New Year" = "رأس السنة";
+"Fireworks" = "الألعاب النارية";
 "Reset" = "إعادة تعيين";
 "Reset Veteris" = "إعادة تعيين Veteris";
 "Reset All" = "إعادة تعيين الكل";
@@ -84,7 +93,7 @@
 "Reduced" = "مخفّض";
 "Currently Active" = "النشط حاليًا";
 "Downloads" = "التنزيلات";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "يستخدم الوضع التلقائي ثلاثة تنزيلات بستة اتصالات لكل منها في الوضع العادي، وتنزيلًا واحدًا بأربعة اتصالات في الوضع المخفّض. ينطبق التغيير على التنزيلات الجديدة والمعاد تنفيذها والمستأنفة.";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "يستخدم الوضع التلقائي ثلاثة تنزيلات بعشرة اتصالات لكل منها في الوضع العادي، وتنزيلًا واحدًا بأربعة اتصالات في الوضع المخفّض. ينطبق التغيير على التنزيلات الجديدة والمعاد تنفيذها والمستأنفة.";
 "Simultaneous Downloads" = "التنزيلات المتزامنة";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "عدد التطبيقات التي ينزلها Veteris في الوقت نفسه. تنتظر بقية التنزيلات في قائمة الانتظار.";
 "Connections per Download" = "الاتصالات لكل تنزيل";
@@ -120,3 +129,10 @@
 "Defaults" = "القيم الافتراضية";
 "Last Updated" = "آخر تحديث";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "يمكن لخادم Veteris تشغيل بعض الميزات أو إيقافها. هنا يمكنك رؤية الميزات النشطة حاليًا ووقت آخر تحقق أجراه Veteris. يتحقق Veteris في كل مرة يُفتح فيها أو يعود إلى الواجهة.";
+"General" = "عام";
+"About" = "حول";
+"Changelog" = "سجل التغييرات";
+"Loading..." = "جارٍ التحميل...";
+"The changelog could not be loaded." = "تعذر تحميل سجل التغييرات.";
+"Try Again" = "إعادة المحاولة";
+"Default" = "افتراضي";

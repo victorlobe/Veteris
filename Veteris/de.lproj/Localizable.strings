@@ -27,6 +27,7 @@
 "OK" = "OK";
 "FailedToLoadContent" = "Inhalt konnte nicht geladen werden!";
 "ServerContactError" = "Der Server konnte nicht erreicht werden!";
+"ServerStarting" = "Der Server von Veteris startet gerade neu. Die Inhalte werden automatisch geladen, sobald er wieder bereit ist.";
 "RemoveFromQueue" = "Aus Warteschlange entfernen";
 "AppCracking" = "App-Cracking";
 "Cracking" = "Warteschlange";
@@ -192,3 +193,9 @@ NoErrorDetailsAvailable = "Es wurden keine Fehlerdetails aufgezeichnet.";
 "NoUpdates" = "Alle Apps sind auf dem neuesten Stand.";
 "CheckingForUpdates" = "Suche nach Updates...";
 "UpdatesCheckFailed" = "Updates konnten nicht geladen werden.";
+"SnowfallAlertTitle" = "Schneefall einschalten?";
+"SnowfallAlertMessage" = "Der Schneefall kann dieses Gerät stark verlangsamen, solange der Tab „Start“ geöffnet ist.";
+"SnowfallAlertTurnOn" = "Einschalten";
+"What's New" = "Neuigkeiten";
+"Next" = "Weiter";
+"Launch" = "Öffnen";

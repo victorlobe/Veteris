@@ -233,7 +233,12 @@ resources = [
     "Veteris/Images.xcassets",
     "Veteris/SVProgressHUD/SVProgressHUD.bundle",
 ]
-png_resources = glob.glob("Veteris/Images/*.png")
+png_resources = [
+    path
+    for path in glob.glob("Veteris/Images/**/*.png", recursive=True)
+    if path.split("/")[2] not in ("downloadButton", "ThemeArtwork")
+]
+falling_snow_resources = glob.glob("Veteris/FallingSnow/Resources/*.png")
 download_button_resources = glob.glob("Veteris/Images/downloadButton/*.png")
 theme_artwork_resources = sorted(glob.glob("Veteris/Images/ThemeArtwork/*/*.png"))
 settings_bundle_files = [
@@ -265,6 +270,7 @@ storyboard_deps = sorted(glob.glob(storyboard_precompiled + "/*"))
 bundle_nodes = []
 bundle_nodes += env.Install("xcbuild/Veteris.app", resources)
 bundle_nodes += env.Install("xcbuild/Veteris.app", png_resources)
+bundle_nodes += env.Install("xcbuild/Veteris.app", falling_snow_resources)
 bundle_nodes += env.Install("xcbuild/Veteris.app/downloadButton", download_button_resources)
 for source_path in theme_artwork_resources:
     rel = source_path.replace("Veteris/Images/", "", 1)

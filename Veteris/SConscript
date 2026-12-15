@@ -102,6 +102,7 @@ env.Append(
     LINKFLAGS=[
         "-framework", "AppSupport",
         "-framework", "QuartzCore",
+        "-framework", "OpenGLES",
         "-framework", "CoreImage",
         "-framework", "Security",
         "-framework", "Foundation",

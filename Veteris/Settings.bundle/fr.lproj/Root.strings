@@ -71,6 +71,15 @@
 "Queue" = "File";
 "Home Icon Badge" = "Badge de l’icône d’accueil";
 "Wide News (iPad)" = "Actualités en pleine largeur (iPad)";
+"Seasonal" = "Décorations saisonnières";
+"Choose which seasonal decorations Veteris shows." = "Choisissez les décorations saisonnières affichées par Veteris.";
+"Christmas" = "Noël";
+"Christmas Decorations" = "Décorations de Noël";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "Les décorations de Noël apparaissent dans l’onglet Accueil du 1er décembre au 6 janvier.";
+"Snowfall" = "Chute de neige";
+"Stickers" = "Autocollants";
+"New Year" = "Nouvel An";
+"Fireworks" = "Feux d’artifice";
 "Dev Menu" = "Menu dev";
 "Normal" = "Normal";
 "Notes" = "Notes";
@@ -85,7 +94,7 @@
 "Reduced" = "Réduit";
 "Currently Active" = "Actif actuellement";
 "Downloads" = "Téléchargements";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "En mode Normal, Automatique lance trois téléchargements avec six connexions chacun. En mode Réduit, un téléchargement utilise quatre connexions. Le changement s’applique aux nouveaux téléchargements, aux reprises après échec et aux téléchargements repris.";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "En mode Normal, Automatique lance trois téléchargements avec dix connexions chacun. En mode Réduit, un téléchargement utilise quatre connexions. Le changement s’applique aux nouveaux téléchargements, aux reprises après échec et aux téléchargements repris.";
 "Simultaneous Downloads" = "Téléchargements simultanés";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "Nombre d’apps que Veteris télécharge en même temps. Les autres téléchargements attendent dans la file.";
 "Connections per Download" = "Connexions par téléchargement";
@@ -121,3 +130,10 @@
 "Defaults" = "Valeurs par défaut";
 "Last Updated" = "Dernière mise à jour";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "Le serveur de Veteris peut activer ou désactiver certaines fonctions. Vous voyez ici lesquelles sont actives et quand Veteris a vérifié pour la dernière fois. Veteris vérifie à chaque ouverture et à chaque retour au premier plan.";
+"General" = "Général";
+"About" = "À propos";
+"Changelog" = "Journal des modifications";
+"Loading..." = "Chargement...";
+"The changelog could not be loaded." = "Impossible de charger le journal des modifications.";
+"Try Again" = "Réessayer";
+"Default" = "Par défaut";

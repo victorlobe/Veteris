@@ -22,6 +22,13 @@
 #import "../SettingsReset/VeterisResetController.h"
 #import "../AppInfo/VeterisAppInfoSegue.h"
 #import "../HomeBadges/VeterisHomeBadges.h"
+#import "../VeterisMemoryProfile/VeterisMemoryProfile.h"
+#import "../../FallingSnow/FallingSnow.h"
+#import "../HomeStickers/VeterisHomeStickers.h"
+#import "../NewYearFireworks/VeterisNewYearFireworks.h"
+
+@interface HomeViewController () <UIGestureRecognizerDelegate>
+@end
 
 @implementation HomeViewController {
     NSDictionary *apiResponse;
@@ -31,6 +38,7 @@
     NSUInteger maintainerTapCount;
     NSString *currentBadgeName;
     CGFloat newsTableNarrowWidth;
+    VeterisHomeStickers *stickerView;
 }
 @synthesize backgroundImage;
 
@@ -42,22 +50,33 @@ static NSString *const VeterisDevSettingsMenuKey = @"dev_settings_menu";
 static NSString *const VeterisLanguageOverrideKey = @"veteris_language_override";
 static NSString *const VeterisHomeIconBadgeEnabledKey = @"veteris_home_icon_badge_enabled";
 static NSString *const VeterisHomeWideNewsKey = @"veteris_home_wide_news";
+static NSString *const VeterisDevStickerTapKey = @"veteris_dev_sticker_tap";
+static NSString *const VeterisChristmasEnabledKey = @"veteris_christmas_enabled";
+static NSString *const VeterisChristmasDetailsTitleKey = @"veteris_christmas_details_title";
+static NSString *const VeterisChristmasSnowfallKey = @"veteris_christmas_snowfall";
+static NSString *const VeterisChristmasStickersKey = @"veteris_christmas_stickers";
 static NSString *const VeterisResetSettingsKey = @"reset_veteris_all";
 static NSString *const VeterisDevSecretCode = @"VictorIsKing";
 static NSInteger const VeterisDevCodeAlertTag = 8001;
+static NSInteger const VeterisSnowfallAlertTag = 8002;
 
 static CGFloat const VeterisHomeDesignWidth = 320.0;
 static CGFloat const VeterisHomeDesignBackgroundHeight = 316.0;
 static CGFloat const VeterisHomeBadgeOffsetX = 157.0 - 60.0;
 static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
 
-- (BOOL)homeIconBadgeEnabled
+- (BOOL)settingEnabledByDefault:(NSString *)key
 {
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    if ([defaults objectForKey:VeterisHomeIconBadgeEnabledKey] == nil) {
+    if ([defaults objectForKey:key] == nil) {
         return YES;
     }
-    return [defaults boolForKey:VeterisHomeIconBadgeEnabledKey];
+    return [defaults boolForKey:key];
+}
+
+- (BOOL)homeIconBadgeEnabled
+{
+    return [self settingEnabledByDefault:VeterisHomeIconBadgeEnabledKey];
 }
 
 - (void)updateHomeIconBadgeVisibility
@@ -103,6 +122,64 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
     }
 }
 
+- (BOOL)isSnowSeason
+{
+    NSCalendar *calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSGregorianCalendar];
+    NSDateComponents *today = [calendar components:NSMonthCalendarUnit | NSDayCalendarUnit fromDate:[NSDate date]];
+    if (today.month == 12) {
+        return YES;
+    }
+    return today.month == 1 && today.day <= 6;
+}
+
+- (void)updateChristmasDecorationsRestartingSnow:(BOOL)restartSnow
+{
+    BOOL christmas = [self isSnowSeason] && [self settingEnabledByDefault:VeterisChristmasEnabledKey];
+    BOOL paused = [VeterisMemoryProfile isSmallMemoryDevice] && [VeterisNewYearFireworks isRunning];
+    if (christmas && !paused && [self settingEnabledByDefault:VeterisChristmasSnowfallKey]) {
+        if (restartSnow || self.view.snowView == nil) {
+            [self.view makeItSnow];
+        }
+    } else if (self.view.snowView != nil) {
+        [self.view stopSnowing];
+    }
+    if (!christmas || ![self settingEnabledByDefault:VeterisChristmasStickersKey]) {
+        [stickerView removeFromSuperview];
+        stickerView = nil;
+    } else if (stickerView == nil) {
+        stickerView = [[VeterisHomeStickers alloc] initWithFrame:CGRectZero];
+        [self.view insertSubview:stickerView aboveSubview:self.backgroundView];
+        [self layoutStickers];
+    }
+}
+
+- (void)fireworksChanged:(NSNotification *)notification
+{
+    [self updateChristmasDecorationsRestartingSnow:NO];
+}
+
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch
+{
+    if (stickerView == nil || touch.view == self.appIconImageView) {
+        return NO;
+    }
+    if (![VAPIHelper isDevModeEnabled] || ![[NSUserDefaults standardUserDefaults] boolForKey:VeterisDevStickerTapKey]) {
+        return NO;
+    }
+    return [touch locationInView:self.view].y < CGRectGetMinY(self.backgroundView.frame);
+}
+
+- (void)rearrangeStickersFromTap:(UITapGestureRecognizer *)gestureRecognizer
+{
+    [stickerView arrangeStickers];
+}
+
+- (void)layoutStickers
+{
+    stickerView.frame = CGRectMake(0.0, 0.0, CGRectGetWidth(self.view.bounds), CGRectGetMinY(self.backgroundView.frame));
+    stickerView.anchorX = self.appIconImageView.center.x;
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -122,6 +199,9 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
     [self updateHomeIconBadgeVisibility];
     UITapGestureRecognizer *appIconTapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(shuffleBadgeFromHomeIconTap:)];
     [self.appIconImageView addGestureRecognizer:appIconTapRecognizer];
+    UITapGestureRecognizer *stickerTapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(rearrangeStickersFromTap:)];
+    stickerTapRecognizer.delegate = self;
+    [self.view addGestureRecognizer:stickerTapRecognizer];
     [getDelegate().themeManager applyThemeToNavigationBar:self.navigationController.navigationBar];
     // Funny easter egg
     [self becomeFirstResponder];
@@ -132,12 +212,17 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(loadNews:) name:UIApplicationWillEnterForegroundNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(settingChanged:) name:kIASKAppSettingChanged object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(homeBadgesChanged:) name:VeterisHomeBadgesDidChangeNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(fireworksChanged:) name:VeterisNewYearFireworksDidChangeNotification object:nil];
 }
 
 - (void)viewDidLayoutSubviews
 {
     [super viewDidLayoutSubviews];
     [self applySmallDeviceHomeFramesIfNeeded];
+    if (self.view.snowView != nil && !CGSizeEqualToSize(self.view.snowView.frame.size, self.view.frame.size)) {
+        [self.view makeItSnow];
+    }
+    [self layoutStickers];
     [self layoutNewsTable];
     [self layoutBackgroundGradients];
 }
@@ -202,6 +287,7 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
 
 - (void)viewWillAppear:(BOOL)animated {
     [self applyRandomBadgeImage:YES];
+    [self updateChristmasDecorationsRestartingSnow:YES];
     // Warn user if no internet
     Reachability *reachability = [Reachability reachabilityForInternetConnection];
     NetworkStatus status = [reachability currentReachabilityStatus];
@@ -220,15 +306,13 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
 }
 
 - (void)loadNews:(NSNotification *)notification {
-    [VAPISS getMessage:@"news" completion:^(NSData *data, NSError *error){
+    [VAPISS getContent:@"news" controller:self completion:^(NSData *data, NSError *error){
         if (error == nil) {
             entries = (NSArray *)(CFBridgingRelease(decode([data bytes], [data length], NewsResponse)));
             [self.tableView reloadData];
-            [SVProgressHUD dismiss];
-        } else {
-            [SVProgressHUD dismiss];
-            alert(NSLocalizedString(@"Oops", @""), NSLocalizedString(@"ServerContactError", nil), VAPIHelperErrorNetwork);
+            [VeterisNewYearFireworks showAfterConnectingInView:getDelegate().window.rootViewController.view];
         }
+        [SVProgressHUD dismiss];
     }];
 }
 
@@ -303,6 +387,11 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
     if (UI_USER_INTERFACE_IDIOM() != UIUserInterfaceIdiomPad) {
         [hiddenKeys addObject:VeterisHomeWideNewsKey];
     }
+    if (![self settingEnabledByDefault:VeterisChristmasEnabledKey]) {
+        [hiddenKeys addObject:VeterisChristmasDetailsTitleKey];
+        [hiddenKeys addObject:VeterisChristmasSnowfallKey];
+        [hiddenKeys addObject:VeterisChristmasStickersKey];
+    }
     if (![VAPIHelper isDevModeEnabled]) {
         [hiddenKeys addObject:VeterisDevSettingsTitleKey];
         [hiddenKeys addObject:VeterisDevSettingsMenuKey];
@@ -344,7 +433,24 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
     [alertView show];
 }
 
+- (void)showSnowfallAlert {
+    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedStringWithDefaultValue(@"SnowfallAlertTitle", nil, [NSBundle mainBundle], @"Turn On Snowfall?", nil)
+                                                        message:NSLocalizedStringWithDefaultValue(@"SnowfallAlertMessage", nil, [NSBundle mainBundle], @"Snowfall can make this device very slow while the Home tab is open.", nil)
+                                                       delegate:self
+                                              cancelButtonTitle:NSLocalizedString(@"Cancel", nil)
+                                              otherButtonTitles:NSLocalizedStringWithDefaultValue(@"SnowfallAlertTurnOn", nil, [NSBundle mainBundle], @"Turn On", nil), nil];
+    alertView.tag = VeterisSnowfallAlertTag;
+    [alertView show];
+}
+
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (alertView.tag == VeterisSnowfallAlertTag) {
+        if (buttonIndex == alertView.cancelButtonIndex) {
+            [[NSUserDefaults standardUserDefaults] setBool:NO forKey:VeterisChristmasSnowfallKey];
+        }
+        [self updateChristmasDecorationsRestartingSnow:NO];
+        return;
+    }
     if (alertView.tag != VeterisDevCodeAlertTag || buttonIndex == alertView.cancelButtonIndex) {
         return;
     }
@@ -384,6 +490,17 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
     }
     if ([[notification object] isEqualToString:VeterisHomeWideNewsKey]) {
         [self.view setNeedsLayout];
+        return;
+    }
+    if ([[notification object] isEqualToString:VeterisChristmasEnabledKey]) {
+        currentSettingsViewController.hiddenKeys = [self hiddenSettingsKeys];
+    }
+    if ([[notification object] isEqualToString:VeterisChristmasSnowfallKey] && [VeterisMemoryProfile isSmallMemoryDevice] && [self settingEnabledByDefault:VeterisChristmasSnowfallKey]) {
+        [self showSnowfallAlert];
+        return;
+    }
+    if ([@[VeterisChristmasEnabledKey, VeterisChristmasSnowfallKey, VeterisChristmasStickersKey] containsObject:[notification object]]) {
+        [self updateChristmasDecorationsRestartingSnow:NO];
         return;
     }
     if ([[notification object] isEqualToString:VeterisLanguageOverrideKey]) {

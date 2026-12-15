@@ -112,7 +112,7 @@ static NSString *VeterisListSortTitle(NSArray *option) {
                                       UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleBottomMargin;
     }
 
-    [VAPISS getMessage:endpoint completion:^(NSData *data, NSError *error){
+    [VAPISS getContent:endpoint controller:self completion:^(NSData *data, NSError *error){
         if (error == nil) {
             applications = (NSMutableArray *)(CFBridgingRelease(decode([data bytes], [data length], VTableResponse)));
             if (!skipIndicator) {
@@ -128,7 +128,6 @@ static NSString *VeterisListSortTitle(NSArray *option) {
                 [loadingIndicator destroy];
                 loadingIndicator = nil; // btooom
             }
-            alert(NSLocalizedString(@"Oops", @""), NSLocalizedString(@"ServerContactError", nil), VAPIHelperErrorNetwork);
             UIView *errorHost = getDelegate().window.rootViewController.view ?: getDelegate().window;
             errorLabel.center = CGPointMake(CGRectGetMidX(errorHost.bounds), CGRectGetMidY(errorHost.bounds));
             [errorHost addSubview:errorLabel];

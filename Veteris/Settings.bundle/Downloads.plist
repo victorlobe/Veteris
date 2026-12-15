@@ -8,7 +8,7 @@
             <key>Type</key>
             <string>PSGroupSpecifier</string>
             <key>FooterText</key>
-            <string>Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads.</string>
+            <string>Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads.</string>
         </dict>
         <dict>
             <key>Type</key>

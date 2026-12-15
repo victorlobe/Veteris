@@ -71,6 +71,15 @@
 "Queue" = "Kolejka";
 "Home Icon Badge" = "Odznaka ikony ekranu głównego";
 "Wide News (iPad)" = "Aktualności na całą szerokość (iPad)";
+"Seasonal" = "Dekoracje sezonowe";
+"Choose which seasonal decorations Veteris shows." = "Wybierz, jakie dekoracje sezonowe ma pokazywać Veteris.";
+"Christmas" = "Boże Narodzenie";
+"Christmas Decorations" = "Dekoracje świąteczne";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "Dekoracje świąteczne pojawiają się na karcie Start od 1 grudnia do 6 stycznia.";
+"Snowfall" = "Padający śnieg";
+"Stickers" = "Naklejki";
+"New Year" = "Nowy Rok";
+"Fireworks" = "Fajerwerki";
 "Dev Menu" = "Menu dev";
 "Normal" = "Normalny";
 "Notes" = "Notatki";
@@ -85,7 +94,7 @@
 "Reduced" = "Ograniczony";
 "Currently Active" = "Aktywne ustawienie";
 "Downloads" = "Pobrane";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "W trybie normalnym automatyczny tryb wykonuje trzy pobrania, każde z sześcioma połączeniami. W trybie ograniczonym wykonuje jedno pobranie z czterema połączeniami. Zmiana dotyczy nowych, ponowionych i wznowionych pobrań.";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "W trybie normalnym automatyczny tryb wykonuje trzy pobrania, każde z dziesięcioma połączeniami. W trybie ograniczonym wykonuje jedno pobranie z czterema połączeniami. Zmiana dotyczy nowych, ponowionych i wznowionych pobrań.";
 "Simultaneous Downloads" = "Pobrania jednocześnie";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "Liczba aplikacji pobieranych jednocześnie przez Veteris. Pozostałe pobrania czekają w kolejce.";
 "Connections per Download" = "Połączenia na pobranie";
@@ -121,3 +130,10 @@
 "Defaults" = "Domyślne";
 "Last Updated" = "Ostatnia aktualizacja";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "Serwer Veteris może włączać i wyłączać niektóre funkcje. Tutaj widać, które są obecnie aktywne i kiedy Veteris ostatnio to sprawdził. Veteris sprawdza to przy każdym otwarciu i powrocie na pierwszy plan.";
+"General" = "Ogólne";
+"About" = "O aplikacji";
+"Changelog" = "Changelog";
+"Loading..." = "Ładowanie...";
+"The changelog could not be loaded." = "Nie udało się załadować changelogu.";
+"Try Again" = "Spróbuj ponownie";
+"Default" = "Domyślny";

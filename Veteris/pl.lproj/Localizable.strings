@@ -39,6 +39,7 @@
 "OK" = "OK";
 "FailedToLoadContent" = "Nie udało się załadować zawartości!";
 "ServerContactError" = "Nie udało się połączyć z serwerem!";
+"ServerStarting" = "Serwer Veteris jest właśnie uruchamiany ponownie. Zawartość załaduje się automatycznie, gdy tylko serwer będzie gotowy.";
 "RemoveFromQueue" = "Usuń z kolejki";
 "Retry" = "Spróbuj ponownie";
 "Resume" = "Wznów";
@@ -202,3 +203,6 @@ NoErrorDetailsAvailable = "Nie zapisano żadnych informacji diagnostycznych.";
 "NoUpdates" = "Wszystkie aplikacje są aktualne.";
 "CheckingForUpdates" = "Sprawdzanie uaktualnień...";
 "UpdatesCheckFailed" = "Nie udało się sprawdzić uaktualnień.";
+"SnowfallAlertTitle" = "Włączyć padający śnieg?";
+"SnowfallAlertMessage" = "Padający śnieg może bardzo spowolnić to urządzenie, gdy otwarta jest karta Start.";
+"SnowfallAlertTurnOn" = "Włącz";

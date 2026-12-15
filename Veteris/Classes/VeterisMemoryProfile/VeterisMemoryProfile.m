@@ -143,7 +143,7 @@ static unsigned long long VeterisMemorySize(void) {
         values.apiParallelRequests = 3;
         values.iconParallelRequests = 4;
         values.autoConcurrentDownloads = 3;
-        values.autoConnectionsPerDownload = 6;
+        values.autoConnectionsPerDownload = 10;
         values.readBufferSize = 128 * 1024;
         values.receiveBufferSize = 512 * 1024;
         values.mergeChunkSize = 64 * 1024;

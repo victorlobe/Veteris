@@ -86,6 +86,38 @@
                 <string>he</string>
             </array>
         </dict>
+        <dict>
+            <key>Title</key>
+            <string>Christmas</string>
+            <key>Type</key>
+            <string>PSGroupSpecifier</string>
+        </dict>
+        <dict>
+            <key>DefaultValue</key>
+            <false/>
+            <key>Key</key>
+            <string>veteris_dev_sticker_tap</string>
+            <key>Title</key>
+            <string>Tap for New Stickers</string>
+            <key>Type</key>
+            <string>PSToggleSwitchSpecifier</string>
+        </dict>
+        <dict>
+            <key>Title</key>
+            <string>New Year</string>
+            <key>Type</key>
+            <string>PSGroupSpecifier</string>
+        </dict>
+        <dict>
+            <key>DefaultValue</key>
+            <false/>
+            <key>Key</key>
+            <string>veteris_dev_new_year_fireworks</string>
+            <key>Title</key>
+            <string>Always Show Fireworks</string>
+            <key>Type</key>
+            <string>PSToggleSwitchSpecifier</string>
+        </dict>
     </array>
     <key>StringsTable</key>
     <string>Root</string>

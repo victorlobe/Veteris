@@ -64,6 +64,15 @@
 "Queue" = "Cola";
 "Home Icon Badge" = "Insignia del icono de inicio";
 "Wide News (iPad)" = "Noticias a ancho completo (iPad)";
+"Seasonal" = "Decoración de temporada";
+"Choose which seasonal decorations Veteris shows." = "Elige qué decoración de temporada muestra Veteris.";
+"Christmas" = "Navidad";
+"Christmas Decorations" = "Decoración navideña";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "La decoración navideña aparece en la pestaña Inicio del 1 de diciembre al 6 de enero.";
+"Snowfall" = "Nevada";
+"Stickers" = "Pegatinas";
+"New Year" = "Año Nuevo";
+"Fireworks" = "Fuegos artificiales";
 "Reset" = "Restablecer";
 "Reset Veteris" = "Restablecer Veteris";
 "Reset All" = "Restablecer todo";
@@ -84,7 +93,7 @@
 "Reduced" = "Reducido";
 "Currently Active" = "Activo actualmente";
 "Downloads" = "Descargas";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "Automático usa tres descargas con seis conexiones cada una en Normal y una descarga con cuatro conexiones en Reducido. El cambio se aplica a las descargas nuevas, reintentadas y reanudadas.";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "Automático usa tres descargas con diez conexiones cada una en Normal y una descarga con cuatro conexiones en Reducido. El cambio se aplica a las descargas nuevas, reintentadas y reanudadas.";
 "Simultaneous Downloads" = "Descargas simultáneas";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "Número de apps que Veteris descarga a la vez. Las demás esperan en la cola.";
 "Connections per Download" = "Conexiones por descarga";
@@ -120,3 +129,10 @@
 "Defaults" = "Valores predeterminados";
 "Last Updated" = "Última actualización";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "El servidor de Veteris puede activar o desactivar algunas funciones. Aquí se muestra cuáles están activas ahora y cuándo comprobó Veteris por última vez. Veteris lo comprueba cada vez que se abre o vuelve al primer plano.";
+"General" = "General";
+"About" = "Acerca de";
+"Changelog" = "Registro de cambios";
+"Loading..." = "Cargando...";
+"The changelog could not be loaded." = "No se pudo cargar el registro de cambios.";
+"Try Again" = "Reintentar";
+"Default" = "Predeterminado";

@@ -39,6 +39,7 @@
 "OK" = "موافق";
 "FailedToLoadContent" = "فشل تحميل المحتوى!";
 "ServerContactError" = "تعذر الاتصال بالخادم!";
+"ServerStarting" = "تجري الآن إعادة تشغيل خادم Veteris. سيتم تحميل المحتوى تلقائيًا بمجرد أن يصبح الخادم جاهزًا.";
 "RemoveFromQueue" = "إزالة من قائمة الانتظار";
 "Retry" = "إعادة المحاولة";
 "Resume" = "استئناف";
@@ -201,3 +202,6 @@ NoErrorDetailsAvailable = "لم يتم تسجيل أي تفاصيل تشخيصي
 "NoUpdates" = "كل التطبيقات محدّثة.";
 "CheckingForUpdates" = "جارٍ البحث عن تحديثات...";
 "UpdatesCheckFailed" = "تعذر البحث عن تحديثات.";
+"SnowfallAlertTitle" = "هل تريد تشغيل تساقط الثلج؟";
+"SnowfallAlertMessage" = "قد يؤدي تساقط الثلج إلى إبطاء هذا الجهاز كثيرًا عندما يكون تبويب الرئيسية مفتوحًا.";
+"SnowfallAlertTurnOn" = "تشغيل";

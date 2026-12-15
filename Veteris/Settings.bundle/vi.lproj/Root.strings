@@ -65,6 +65,15 @@
 "Queue" = "Hàng đợi";
 "Home Icon Badge" = "Huy hiệu biểu tượng Trang chủ";
 "Wide News (iPad)" = "Tin tức toàn chiều rộng (iPad)";
+"Seasonal" = "Trang trí theo mùa";
+"Choose which seasonal decorations Veteris shows." = "Chọn kiểu trang trí theo mùa mà Veteris hiển thị.";
+"Christmas" = "Giáng sinh";
+"Christmas Decorations" = "Trang trí Giáng sinh";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "Trang trí Giáng sinh xuất hiện ở tab Trang chủ từ ngày 1 tháng 12 đến ngày 6 tháng 1.";
+"Snowfall" = "Tuyết rơi";
+"Stickers" = "Nhãn dán";
+"New Year" = "Năm mới";
+"Fireworks" = "Pháo hoa";
 "Reset" = "Đặt lại";
 "Reset Veteris" = "Đặt lại Veteris";
 "Reset All" = "Đặt lại tất cả";
@@ -85,7 +94,7 @@
 "Reduced" = "Tiết kiệm";
 "Currently Active" = "Đang hoạt động";
 "Downloads" = "Lượt tải";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "Ở chế độ Bình thường, Tự động thực hiện 3 lượt tải với 6 kết nối mỗi lượt. Ở chế độ Tiết kiệm, thực hiện 1 lượt tải với 4 kết nối. Thay đổi áp dụng cho lượt tải mới, thử lại và tiếp tục.";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "Ở chế độ Bình thường, Tự động thực hiện 3 lượt tải với 10 kết nối mỗi lượt. Ở chế độ Tiết kiệm, thực hiện 1 lượt tải với 4 kết nối. Thay đổi áp dụng cho lượt tải mới, thử lại và tiếp tục.";
 "Simultaneous Downloads" = "Số lượt tải đồng thời";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "Số ứng dụng Veteris tải cùng lúc. Các lượt tải khác sẽ chờ trong hàng đợi.";
 "Connections per Download" = "Số kết nối mỗi lượt tải";
@@ -121,3 +130,10 @@
 "Defaults" = "Mặc định";
 "Last Updated" = "Cập nhật lần cuối";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "Máy chủ Veteris có thể bật hoặc tắt một số tính năng. Tại đây bạn có thể xem tính năng nào đang hoạt động và Veteris kiểm tra lần cuối khi nào. Veteris kiểm tra mỗi khi được mở hoặc quay lại nền trước.";
+"General" = "Cài đặt chung";
+"About" = "Giới thiệu";
+"Changelog" = "Nhật ký thay đổi";
+"Loading..." = "Đang tải...";
+"The changelog could not be loaded." = "Không tải được nhật ký thay đổi.";
+"Try Again" = "Thử lại";
+"Default" = "Mặc định";

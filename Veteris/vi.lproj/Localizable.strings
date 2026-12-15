@@ -2,6 +2,7 @@
 "NoInternet" = "Không có kết nối Internet";
 "FailedToLoadContent" = "Không tải được nội dung!";
 "ServerContactError" = "Máy chủ không thể kết nối!";
+"ServerStarting" = "Máy chủ Veteris đang khởi động lại. Nội dung sẽ tự động tải ngay khi máy chủ sẵn sàng.";
 "RemoveFromQueue" = "Bỏ khỏi Hàng đợi";
 "Retry" = "Thử lại";
 "Resume" = "Tiếp tục";
@@ -189,3 +190,9 @@ NoErrorDetailsAvailable = "Không có thông tin chẩn đoán nào được ghi
 "NoUpdates" = "Tất cả ứng dụng đều đã cập nhật.";
 "CheckingForUpdates" = "Đang kiểm tra bản cập nhật...";
 "UpdatesCheckFailed" = "Không thể kiểm tra bản cập nhật.";
+"SnowfallAlertTitle" = "Bật tuyết rơi?";
+"SnowfallAlertMessage" = "Tuyết rơi có thể khiến thiết bị này chạy rất chậm khi tab Trang chủ đang mở.";
+"SnowfallAlertTurnOn" = "Bật";
+"What's New" = "Có gì mới";
+"Next" = "Tiếp";
+"Launch" = "Mở";

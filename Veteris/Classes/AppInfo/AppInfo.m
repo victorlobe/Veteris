@@ -2735,10 +2735,9 @@ static CGSize AppInfoScreenshotDisplaySize(CGSize pixelSize, CGFloat height, CGF
             self.appUIImage.image = image;
         }
     });
-    [VAPISS getMessage:[NSString stringWithFormat:@"listing/app/%@", bundleID] completion:^(NSData *data, NSError *error) {
+    [VAPISS getContent:[NSString stringWithFormat:@"listing/app/%@", bundleID] controller:self completion:^(NSData *data, NSError *error) {
         if (error) {
             [SVProgressHUD dismiss];
-            alert(NSLocalizedString(@"Oops", nil), NSLocalizedString(@"ServerContactError", nil), VAPIHelperErrorNetwork);
             return;
         }
         app = (Application *)(CFBridgingRelease(decode([data bytes], [data length], AppResponse)));

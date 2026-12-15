@@ -39,6 +39,7 @@
 "OK" = "Tamam";
 "FailedToLoadContent" = "İçerik yüklenemedi!";
 "ServerContactError" = "Sunucuya ulaşılamadı!";
+"ServerStarting" = "Veteris sunucusu yeniden başlatılıyor. Sunucu hazır olur olmaz içerik otomatik olarak yüklenecek.";
 "RemoveFromQueue" = "Sıradan kaldır";
 "Retry" = "Yeniden dene";
 "Resume" = "Sürdür";
@@ -201,3 +202,6 @@ NoErrorDetailsAvailable = "Tanılama ayrıntısı kaydedilmedi.";
 "NoUpdates" = "Tüm uygulamalar güncel.";
 "CheckingForUpdates" = "Güncellemeler Denetleniyor...";
 "UpdatesCheckFailed" = "Güncellemeler denetlenemedi.";
+"SnowfallAlertTitle" = "Kar yağışı açılsın mı?";
+"SnowfallAlertMessage" = "Ana Sayfa sekmesi açıkken kar yağışı bu aygıtı çok yavaşlatabilir.";
+"SnowfallAlertTurnOn" = "Aç";

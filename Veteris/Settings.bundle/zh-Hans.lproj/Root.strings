@@ -71,6 +71,15 @@
 "Queue" = "队列";
 "Home Icon Badge" = "首页图标徽章";
 "Wide News (iPad)" = "全宽新闻（iPad）";
+"Seasonal" = "节日装饰";
+"Choose which seasonal decorations Veteris shows." = "选择 Veteris 显示哪些节日装饰。";
+"Christmas" = "圣诞节";
+"Christmas Decorations" = "圣诞装饰";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "每年 12 月 1 日至 1 月 6 日，首页标签页会显示圣诞装饰。";
+"Snowfall" = "飘雪";
+"Stickers" = "贴纸";
+"New Year" = "新年";
+"Fireworks" = "烟花";
 "Dev Menu" = "开发菜单";
 "Normal" = "正常";
 "Notes" = "备忘录";
@@ -85,7 +94,7 @@
 "Reduced" = "省内存";
 "Currently Active" = "当前设置";
 "Downloads" = "下载";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "标准模式下，自动会同时进行 3 个下载任务，每个任务使用 6 个连接。省内存模式下，同时进行 1 个下载任务并使用 4 个连接。此更改适用于新下载、重试和继续的下载。";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "标准模式下，自动会同时进行 3 个下载任务，每个任务使用 10 个连接。省内存模式下，同时进行 1 个下载任务并使用 4 个连接。此更改适用于新下载、重试和继续的下载。";
 "Simultaneous Downloads" = "同时下载数";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "Veteris 同时下载的应用数量。其余下载会在队列中等待。";
 "Connections per Download" = "每个下载的连接数";
@@ -121,3 +130,10 @@
 "Defaults" = "默认值";
 "Last Updated" = "上次更新";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "Veteris 服务器可以开启或关闭某些功能。你可以在这里查看当前启用了哪些功能，以及 Veteris 上次检查的时间。每次打开 Veteris 或返回前台时都会检查。";
+"General" = "通用";
+"About" = "关于";
+"Changelog" = "更新日志";
+"Loading..." = "正在加载...";
+"The changelog could not be loaded." = "无法加载更新日志。";
+"Try Again" = "重试";
+"Default" = "默认";

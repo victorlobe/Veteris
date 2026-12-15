@@ -71,6 +71,15 @@
 "Queue" = "キュー";
 "Home Icon Badge" = "ホームアイコンのバッジ";
 "Wide News (iPad)" = "ニュースを全幅表示（iPad）";
+"Seasonal" = "季節の飾り";
+"Choose which seasonal decorations Veteris shows." = "Veterisに表示する季節の飾りを選べます。";
+"Christmas" = "クリスマス";
+"Christmas Decorations" = "クリスマスの飾り";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "12月1日から1月6日まで、ホームタブにクリスマスの飾りが表示されます。";
+"Snowfall" = "雪";
+"Stickers" = "ステッカー";
+"New Year" = "お正月";
+"Fireworks" = "花火";
 "Dev Menu" = "開発メニュー";
 "Normal" = "通常";
 "Notes" = "メモ";
@@ -85,7 +94,7 @@
 "Reduced" = "省メモリ";
 "Currently Active" = "現在の設定";
 "Downloads" = "ダウンロード";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "標準設定では自動モードが3つのダウンロードを同時に行い、それぞれ6接続を使います。省メモリ設定では1つのダウンロードに4接続を使います。この変更は新しいダウンロード、再試行、再開したダウンロードに適用されます。";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "標準設定では自動モードが3つのダウンロードを同時に行い、それぞれ10接続を使います。省メモリ設定では1つのダウンロードに4接続を使います。この変更は新しいダウンロード、再試行、再開したダウンロードに適用されます。";
 "Simultaneous Downloads" = "同時ダウンロード数";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "Veterisが同時にダウンロードするアプリの数です。残りはキューで待機します。";
 "Connections per Download" = "ダウンロードごとの接続数";
@@ -121,3 +130,10 @@
 "Defaults" = "デフォルト";
 "Last Updated" = "最終更新";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "Veterisのサーバーは一部の機能をオンまたはオフにできます。ここでは現在有効な機能と、Veterisが最後に確認した日時を確認できます。Veterisは起動するたびと、フォアグラウンドに戻るたびに確認します。";
+"General" = "一般";
+"About" = "このアプリについて";
+"Changelog" = "変更履歴";
+"Loading..." = "読み込み中...";
+"The changelog could not be loaded." = "変更履歴を読み込めませんでした。";
+"Try Again" = "再試行";
+"Default" = "デフォルト";

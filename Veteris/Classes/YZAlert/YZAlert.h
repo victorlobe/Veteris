@@ -1,7 +1,7 @@
 #import <Foundation/Foundation.h>
 
 typedef enum {
-    VAPIHelperErrorUnknown = 0,
+    VAPIHelperErrorUnknown = 1,
     VAPIHelperErrorNetwork = 2,
     VAPIHelperWhatsNew = 4,
 } VAPIHelperError;

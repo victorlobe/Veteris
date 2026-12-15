@@ -28,6 +28,34 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     return [NSValue valueWithUIOffset:UIOffsetMake(horizontal, vertical)];
 }
 
+
+typedef NS_ENUM(NSInteger, ThemeBarContext) {
+    ThemeBarContextPhone = 0,
+    ThemeBarContextPadPortrait,
+    ThemeBarContextPadLandscape,
+    ThemeBarContextPadSheet
+};
+
+static BOOL ThemeIsPad(void) {
+    return UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad;
+}
+
+
+
+static NSArray *ThemeBarSpecKeys(NSString *key, ThemeBarContext context) {
+    NSString *portrait = [key stringByAppendingString:@"PadPortrait"];
+    switch (context) {
+        case ThemeBarContextPadPortrait:
+            return @[portrait, key];
+        case ThemeBarContextPadLandscape:
+            return @[[key stringByAppendingString:@"PadLandscape"], portrait, key];
+        case ThemeBarContextPadSheet:
+            return @[[key stringByAppendingString:@"PadSheet"], portrait, key];
+        default:
+            return @[key];
+    }
+}
+
 @interface ThemeArtworkButtonItemReference : NSObject
 @property (nonatomic, weak) UIBarButtonItem *item;
 @end
@@ -56,6 +84,11 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     NSString *artworkAppearanceTheme;
     NSHashTable *styledBarButtonItems;
     NSMutableDictionary *artworkPreviewColors;
+    NSMutableDictionary *artworkBarImages;
+    NSHashTable *artworkNavigationBars;
+    NSHashTable *artworkTabBars;
+    BOOL hasPendingInterfaceOrientation;
+    UIInterfaceOrientation pendingInterfaceOrientation;
 }
 
 + (ThemeManager *)sharedInstance {
@@ -64,6 +97,10 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     dispatch_once(&onceToken, ^{
         sharedInstance = [[ThemeManager alloc] init];
         [NSNotificationCenter.defaultCenter addObserver:sharedInstance selector:@selector(reconfigure:) name:kIASKAppSettingChanged object:nil];
+        if (ThemeIsPad()) {
+            [NSNotificationCenter.defaultCenter addObserver:sharedInstance selector:@selector(interfaceOrientationWillChange:) name:UIApplicationWillChangeStatusBarOrientationNotification object:nil];
+            [NSNotificationCenter.defaultCenter addObserver:sharedInstance selector:@selector(interfaceOrientationDidChange:) name:UIApplicationDidChangeStatusBarOrientationNotification object:nil];
+        }
     });
     return sharedInstance;
 }
@@ -127,6 +164,8 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     UIColor *notesPaper = UIColorFromRGB(0xFAF693);
     NSValue *notesButtonInsets = ThemeInsets(0, 5, 0, 5);
     NSValue *notesBackInsets = ThemeInsets(0, 14, 0, 4);
+    NSValue *notesPadButtonInsets = ThemeInsets(0, 8, 0, 8);
+    NSValue *notesPadBarEnds = ThemeInsets(0, 4, 0, 4);
     NSDictionary *notes = [self artworkThemeInfoWithName:@"Notes" folder:@"Notes" tintColor:UIColorFromRGB(0x5B3F36) homeColor:notesPaper artwork:@{
         @"navigationBar": @{@"file": @"top bar@2x~iphone.png"},
         @"tabBar": @{@"file": @"SearchBar@2x~iphone.png", @"capInsets": ThemeInsets(2, 0, 2, 0), @"size": ThemeSize(320, 49)},
@@ -134,6 +173,11 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
         @"buttonPressed": @{@"file": @"header button pressed@2x~iphone.png", @"capInsets": notesButtonInsets},
         @"backButton": @{@"file": @"header back@2x.png", @"capInsets": notesBackInsets},
         @"backButtonPressed": @{@"file": @"header back pressed@2x.png", @"capInsets": notesBackInsets},
+        @"navigationBarPadPortrait": @{@"file": @"top bar@2x~ipad.png", @"endCaps": notesPadBarEnds},
+        @"navigationBarPadSheet": @{@"file": @"LStop bar@2x~ipad.png", @"endCaps": notesPadBarEnds},
+        @"tabBarPadPortrait": @{@"file": @"LSSearchBar-568h@2x~iphone.png", @"capInsets": ThemeInsets(2, 0, 2, 0), @"size": ThemeSize(568, 49)},
+        @"buttonPad": @{@"file": @"header button@2x~ipad.png", @"capInsets": notesPadButtonInsets},
+        @"buttonPressedPad": @{@"file": @"header button pressed@2x~ipad.png", @"capInsets": notesPadButtonInsets},
         @"titleColor": white,
         @"buttonTitleColor": white,
         @"tabTitleColor": UIColorFromRGB(0xC9B7A6),
@@ -150,6 +194,7 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     NSValue *remindersButtonAlignment = ThemeInsets(4, 3, 3, 3);
     NSValue *remindersBackInsets = ThemeInsets(0, 16, 0, 7);
     NSValue *remindersBackAlignment = ThemeInsets(4, 2, 2, 3);
+    NSDictionary *remindersBackKnockout = @{@"file": @"background@2x~iphone.png", @"origin": [NSValue valueWithCGPoint:CGPointMake(4, 3)]};
     NSDictionary *reminders = [self artworkThemeInfoWithName:@"Reminders" folder:@"Reminders" tintColor:UIColorFromRGB(0x383838) homeColor:UIColorFromRGB(0xDD2730) artwork:@{
         @"navigationBar": @{@"layers": @[@[@"background@2x~iphone.png", @0]], @"size": ThemeSize(320, 44)},
         @"tabBar": @{@"layers": @[@[@"background@2x~iphone.png", @(-300)]], @"size": ThemeSize(320, 49)},
@@ -159,6 +204,18 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
         @"buttonPressed": @{@"file": @"ButtonRightDown@2x~iphone.png", @"capInsets": remindersButtonInsets, @"alignmentInsets": remindersButtonAlignment},
         @"backButton": @{@"file": @"backButton@2x~iphone.png", @"capInsets": remindersBackInsets, @"alignmentInsets": remindersBackAlignment},
         @"backButtonPressed": @{@"file": @"backButtonPressed@2x~iphone.png", @"capInsets": remindersBackInsets, @"alignmentInsets": remindersBackAlignment},
+        @"leftButtonPad": @{@"file": @"Button@2x~ipad.png", @"capInsets": remindersButtonInsets, @"alignmentInsets": remindersButtonAlignment},
+        @"leftButtonPressedPad": @{@"file": @"ButtonDown@2x~ipad.png", @"capInsets": remindersButtonInsets, @"alignmentInsets": remindersButtonAlignment},
+        @"buttonPad": @{@"file": @"Button@2x~ipad.png", @"capInsets": remindersButtonInsets, @"alignmentInsets": remindersButtonAlignment},
+        @"buttonPressedPad": @{@"file": @"ButtonDown@2x~ipad.png", @"capInsets": remindersButtonInsets, @"alignmentInsets": remindersButtonAlignment},
+        @"backButtonPad": @{@"file": @"backButton@2x~iphone.png", @"knockout": remindersBackKnockout, @"capInsets": remindersBackInsets, @"alignmentInsets": remindersBackAlignment},
+        @"backButtonPressedPad": @{@"file": @"backButtonPressed@2x~iphone.png", @"knockout": remindersBackKnockout, @"capInsets": remindersBackInsets, @"alignmentInsets": remindersBackAlignment},
+        // iPad: Reminders' seamless leather tile, repeated across each bar width.
+        @"navigationBarPadPortrait": @{@"file": @"backgroundPattern@2x~ipad.png", @"tile": @YES, @"size": ThemeSize(768, 44)},
+        @"navigationBarPadLandscape": @{@"file": @"backgroundPattern@2x~ipad.png", @"tile": @YES, @"size": ThemeSize(1024, 44)},
+        @"navigationBarPadSheet": @{@"file": @"backgroundPattern@2x~ipad.png", @"tile": @YES, @"size": ThemeSize(540, 44)},
+        @"tabBarPadPortrait": @{@"file": @"backgroundPattern@2x~ipad.png", @"tile": @YES, @"size": ThemeSize(768, 49)},
+        @"tabBarPadLandscape": @{@"file": @"backgroundPattern@2x~ipad.png", @"tile": @YES, @"size": ThemeSize(1024, 49)},
         @"titleColor": remindersTitle,
         @"buttonTitleColor": remindersTitle,
         @"buttonTitleFont": [UIFont boldSystemFontOfSize:12],
@@ -186,6 +243,13 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
         @"buttonPressed": @{@"file": @"GKNavbarButtonPressed@2x.png", @"capInsets": gameCenterButtonInsets},
         @"backButton": @{@"file": @"GKNavbarBackButtonNormal@2x.png", @"capInsets": gameCenterBackInsets},
         @"backButtonPressed": @{@"file": @"GKNavbarBackButtonPressed@2x.png", @"capInsets": gameCenterBackInsets},
+        @"navigationBarPadPortrait": @{@"file": @"GKNavbarLandscape@2x~ipad.png", @"size": ThemeSize(768, 44)},
+        @"navigationBarPadLandscape": @{@"file": @"GKNavbarLandscape@2x~ipad.png"},
+        @"navigationBarPadSheet": @{@"layers": @[@[@"GKFormSheetNavbarBackground@2x~ipad.png", @0, @(-10)]], @"size": ThemeSize(400, 44)},
+        @"tabBarPadPortrait": @{@"file": @"GKTabbarPortrait@2x~ipad.png", @"size": ThemeSize(768, 49)},
+        @"tabBarPadLandscape": @{@"file": @"GKTabbarPortrait@2x~ipad.png"},
+        @"tabBarShadowPadPortrait": @{@"file": @"GKTabbarShadow@2x~ipad.png"},
+        @"tabBarSelectionPad": @{@"file": @"GKTabbarActiveTab@2x~ipad.png"},
         @"titleColor": white,
         @"buttonTitleColor": white,
         @"tabTitleColor": UIColorFromRGB(0xF2DFC4),
@@ -211,6 +275,18 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
         @"buttonPressed": @{@"file": @"btn_pressed@2x.png", @"capInsets": findMyFriendsButtonInsets},
         @"backButton": @{@"file": @"btn_back_normal@2x.png", @"capInsets": findMyFriendsBackInsets},
         @"backButtonPressed": @{@"file": @"btn_back_pressed@2x.png", @"capInsets": findMyFriendsBackInsets},
+        @"navigationBarPadPortrait": @{@"file": @"navbar_top_portrait@2x.png", @"size": ThemeSize(768, 44)},
+        @"navigationBarPadLandscape": @{@"file": @"navbar_top-iPad@2x.png", @"size": ThemeSize(1024, 44)},
+        @"navigationBarPadSheet": @{@"file": @"navbar_large_top@2x.png"},
+        @"navigationBarShadowPadPortrait": @{@"layers": @[@[@"navbar_top_portrait@2x.png", @(-44)], @[@"navbar_bottom_portrait@2x.png", @5]], @"size": ThemeSize(768, 17)},
+        @"navigationBarShadowPadLandscape": @{@"layers": @[@[@"navbar_top-iPad@2x.png", @(-44)], @[@"navbar_bottom-iPad@2x.png", @5]], @"size": ThemeSize(1024, 17)},
+        @"navigationBarShadowPadSheet": @{@"file": @"navbar_large_bottom@2x.png"},
+        @"tabBarPadPortrait": @{@"file": @"tab_bar_bottom_portrait@2x.png"},
+        @"tabBarPadLandscape": @{@"file": @"tab_bar_bottom_landscape-iPad@2x.png"},
+        @"tabBarShadowPadPortrait": @{@"file": @"tab_bar_top_portrait@2x.png"},
+        @"tabBarShadowPadLandscape": @{@"file": @"tab_bar_top_landscape-iPad@2x.png"},
+        @"backButtonPad": @{@"file": @"btn_back_normal_ipad@2x.png", @"capInsets": findMyFriendsBackInsets},
+        @"backButtonPressedPad": @{@"file": @"btn_back_pressed_ipad@2x.png", @"capInsets": findMyFriendsBackInsets},
         @"titleColor": findMyFriendsBrown,
         @"titleShadowColor": findMyFriendsHighlight,
         @"titleShadowOffset": shadowDown,
@@ -493,6 +569,8 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     if ([self themeUsesSystemAppearanceForCurrentTheme]) {
         tabBar.backgroundImage = nil;
         tabBar.selectionIndicatorImage = nil;
+        [self setShadowImage:nil ofTabBar:tabBar];
+        [artworkTabBars removeObject:tabBar];
         [bgView setNeedsDisplay];
         return;
     }
@@ -502,10 +580,18 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
         if (selectionImage == nil) {
             selectionImage = [[UIImage alloc] init];
         }
-        tabBar.backgroundImage = [artworkAssetImages objectForKey:@"tabBar"];
+        [self applyArtworkBarImagesToTabBar:tabBar];
         tabBar.selectionIndicatorImage = selectionImage;
+        if (artworkTabBars == nil) {
+            artworkTabBars = [NSHashTable weakObjectsHashTable];
+        }
+        [artworkTabBars addObject:tabBar];
         [bgView setNeedsDisplay];
         return;
+    }
+    [artworkTabBars removeObject:tabBar];
+    if (artworkThemeWasUsed) {
+        [self setShadowImage:nil ofTabBar:tabBar];
     }
     tabBar.backgroundImage = [UIImage imageNamed:@"UITabBarBG"];
     if (SYSTEM_VERSION_LESS_THAN(@"7.0")) {
@@ -524,6 +610,9 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
 
 - (void)applyTintToTabBars {
     KILL_IF_UNSUPPORTED;
+    if (artworkThemeWasUsed && [self artworkForTheme:currentTheme] == nil && [UITabBar instancesRespondToSelector:@selector(setShadowImage:)]) {
+        [UITabBar.appearance setShadowImage:nil];
+    }
     if ([self themeUsesSystemAppearanceForCurrentTheme]) {
         [UITabBar.appearance setBackgroundImage:nil];
         [UITabBar.appearance setTintColor:nil];
@@ -539,7 +628,7 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     NSDictionary *artwork = [self artworkForTheme:currentTheme];
     if (artwork != nil) {
         UIColor *selectedImageColor = [artwork objectForKey:@"tabSelectedImageColor"];
-        [UITabBar.appearance setBackgroundImage:[[self artworkAssetsForCurrentTheme] objectForKey:@"tabBar"]];
+        [self applyArtworkBarImagesToAppearance];
         [UITabBar.appearance setTintColor:selectedImageColor];
         [UITabBar.appearance setSelectedImageTintColor:selectedImageColor];
         [UITabBarItem.appearance setTitleTextAttributes:[self textAttributesForArtwork:artwork prefix:@"tabTitle"] forState:UIControlStateNormal];
@@ -575,12 +664,17 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     }
     NSDictionary *artworkAssetImages = [self artworkAssetsForCurrentTheme];
     if (artworkAssetImages != nil) {
-        [navigationBar setBackgroundImage:[artworkAssetImages objectForKey:@"navigationBar"] forBarMetrics:UIBarMetricsDefault];
+        [self applyArtworkBarImagesToNavigationBar:navigationBar];
         [navigationBar setBarStyle:UIBarStyleBlack];
+        if (artworkNavigationBars == nil) {
+            artworkNavigationBars = [NSHashTable weakObjectsHashTable];
+        }
+        [artworkNavigationBars addObject:navigationBar];
         [bgView setNeedsDisplay];
         [navigationBar setTintColor:[self tintColorForCurrentTheme]];
         return;
     }
+    [artworkNavigationBars removeObject:navigationBar];
     [navigationBar setBackgroundImage:[ThemeManager defaultNavigationBarBackgroundImage] forBarMetrics:UIBarMetricsDefault];
     [navigationBar setBarStyle:UIBarStyleBlack];
     [self insertGradientIntoBarBackgroundView:bgView
@@ -602,7 +696,7 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     }
     NSDictionary *artworkAssetImages = [self artworkAssetsForCurrentTheme];
     if (artworkAssetImages != nil) {
-        [UINavigationBar.appearance setBackgroundImage:[artworkAssetImages objectForKey:@"navigationBar"] forBarMetrics:UIBarMetricsDefault];
+        [self applyArtworkBarImagesToAppearance];
         [UINavigationBar.appearance setBarStyle:UIBarStyleBlack];
         [UINavigationBar.appearance setTintColor:[self tintColorForCurrentTheme]];
         return;
@@ -631,6 +725,88 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     return [image resizableImageWithCapInsets:capInsets];
 }
 
+
+
+- (UIImage *)image:(UIImage *)image withoutBackground:(UIImage *)background at:(CGPoint)origin {
+    if (image.CGImage == NULL || background.CGImage == NULL) {
+        return image;
+    }
+    size_t width = CGImageGetWidth(image.CGImage);
+    size_t height = CGImageGetHeight(image.CGImage);
+    CGFloat scale = image.scale;
+    CGFloat backgroundWidth = CGImageGetWidth(background.CGImage);
+    CGFloat backgroundHeight = CGImageGetHeight(background.CGImage);
+    NSMutableData *pixels = [NSMutableData dataWithLength:width * height * 4];
+    NSMutableData *backgroundPixels = [NSMutableData dataWithLength:width * height * 4];
+    CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();
+    CGContextRef context = CGBitmapContextCreate(pixels.mutableBytes, width, height, 8, width * 4, colorSpace, (CGBitmapInfo)kCGImageAlphaPremultipliedLast);
+    CGContextRef backgroundContext = CGBitmapContextCreate(backgroundPixels.mutableBytes, width, height, 8, width * 4, colorSpace, (CGBitmapInfo)kCGImageAlphaPremultipliedLast);
+    CGColorSpaceRelease(colorSpace);
+    if (context == NULL || backgroundContext == NULL) {
+        CGContextRelease(context);
+        CGContextRelease(backgroundContext);
+        return image;
+    }
+    CGContextDrawImage(context, CGRectMake(0, 0, width, height), image.CGImage);
+    CGFloat originX = origin.x * scale;
+    CGFloat originY = origin.y * scale;
+    CGContextDrawImage(backgroundContext, CGRectMake(-originX, height + originY - backgroundHeight, backgroundWidth, backgroundHeight), background.CGImage);
+    CGContextRelease(backgroundContext);
+
+    uint8_t *bytes = pixels.mutableBytes;
+    const uint8_t *backgroundBytes = backgroundPixels.bytes;
+    NSUInteger count = width * height;
+    NSMutableData *queueData = [NSMutableData dataWithLength:count * sizeof(NSUInteger)];
+    NSMutableData *visitedData = [NSMutableData dataWithLength:count];
+    NSUInteger *queue = queueData.mutableBytes;
+    uint8_t *visited = visitedData.mutableBytes;
+    NSUInteger head = 0;
+    NSUInteger tail = 0;
+    for (NSUInteger index = 0; index < count; index++) {
+        NSUInteger x = index % width;
+        NSUInteger y = index / width;
+        if (x == 0 || y == 0 || x == width - 1 || y == height - 1) {
+            visited[index] = 1;
+            queue[tail++] = index;
+        }
+    }
+    while (head < tail) {
+        NSUInteger index = queue[head++];
+        const uint8_t *pixel = bytes + index * 4;
+        const uint8_t *backgroundPixel = backgroundBytes + index * 4;
+        BOOL matches = YES;
+        for (NSUInteger channel = 0; channel < 3; channel++) {
+            if (abs((int)pixel[channel] - (int)backgroundPixel[channel]) > 2) {
+                matches = NO;
+                break;
+            }
+        }
+        if (!matches) {
+            continue;
+        }
+        memset(bytes + index * 4, 0, 4);
+        NSUInteger x = index % width;
+        NSUInteger y = index / width;
+        NSUInteger neighbours[4];
+        NSUInteger neighbourCount = 0;
+        if (x > 0) neighbours[neighbourCount++] = index - 1;
+        if (x + 1 < width) neighbours[neighbourCount++] = index + 1;
+        if (y > 0) neighbours[neighbourCount++] = index - width;
+        if (y + 1 < height) neighbours[neighbourCount++] = index + width;
+        for (NSUInteger n = 0; n < neighbourCount; n++) {
+            if (!visited[neighbours[n]]) {
+                visited[neighbours[n]] = 1;
+                queue[tail++] = neighbours[n];
+            }
+        }
+    }
+    CGImageRef result = CGBitmapContextCreateImage(context);
+    CGContextRelease(context);
+    UIImage *resultImage = [UIImage imageWithCGImage:result scale:scale orientation:UIImageOrientationUp];
+    CGImageRelease(result);
+    return resultImage;
+}
+
 - (UIImage *)artworkImageForSpec:(NSDictionary *)spec folder:(NSString *)folder {
     NSArray *layers = [spec objectForKey:@"layers"];
     NSString *file = [spec objectForKey:@"file"];
@@ -643,10 +819,14 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     NSValue *capInsets = [spec objectForKey:@"capInsets"];
     NSValue *sizeValue = [spec objectForKey:@"size"];
     NSMutableArray *images = [NSMutableArray arrayWithCapacity:layers.count];
+    NSDictionary *knockout = [spec objectForKey:@"knockout"];
     for (NSArray *layer in layers) {
         UIImage *image = [self artworkImageNamed:[layer objectAtIndex:0] folder:folder];
         if (image == nil) {
             return nil;
+        }
+        if (knockout != nil) {
+            image = [self image:image withoutBackground:[self artworkImageNamed:[knockout objectForKey:@"file"] folder:folder] at:[[knockout objectForKey:@"origin"] CGPointValue]];
         }
         if (capInsets != nil) {
             image = [self stretchableImage:image capInsets:[capInsets UIEdgeInsetsValue]];
@@ -662,14 +842,23 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
         return image;
     }
     CGSize size = [sizeValue CGSizeValue];
+    BOOL tile = [[spec objectForKey:@"tile"] boolValue];
     UIGraphicsBeginImageContextWithOptions(size, NO, 2.0);
     for (NSUInteger index = 0; index < images.count; index++) {
         UIImage *image = [images objectAtIndex:index];
-        CGFloat y = [[[layers objectAtIndex:index] objectAtIndex:1] floatValue];
+        NSArray *layer = [layers objectAtIndex:index];
+        CGFloat y = [[layer objectAtIndex:1] floatValue];
+        CGFloat x = layer.count > 2 ? [[layer objectAtIndex:2] floatValue] : 0;
         if (capInsets != nil) {
             [image drawInRect:CGRectMake(0, y, size.width, size.height)];
+        } else if (tile && image.size.width > 0 && image.size.height > 0) {
+            for (CGFloat tileY = y; tileY < size.height; tileY += image.size.height) {
+                for (CGFloat tileX = x; tileX < size.width; tileX += image.size.width) {
+                    [image drawAtPoint:CGPointMake(tileX, tileY)];
+                }
+            }
         } else {
-            [image drawAtPoint:CGPointMake(0, y)];
+            [image drawAtPoint:CGPointMake(x, y)];
         }
     }
     UIImage *result = UIGraphicsGetImageFromCurrentImageContext();
@@ -682,16 +871,20 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     if (artwork == nil) {
         artworkAssets = nil;
         artworkAssetsTheme = nil;
+        artworkBarImages = nil;
         return nil;
     }
     if (artworkAssets != nil && [artworkAssetsTheme isEqualToString:currentTheme]) {
         return artworkAssets;
     }
     artworkThemeWasUsed = YES;
+    artworkBarImages = [NSMutableDictionary dictionary];
     NSString *folder = [artwork objectForKey:@"folder"];
     NSMutableDictionary *assets = [NSMutableDictionary dictionary];
-    for (NSString *key in @[@"navigationBar", @"navigationBarShadow", @"tabBar", @"tabBarSelection", @"button", @"buttonPressed", @"leftButton", @"leftButtonPressed", @"backButton", @"backButtonPressed", @"actionButtonImage"]) {
-        UIImage *image = [self artworkImageForSpec:[artwork objectForKey:key] folder:folder];
+    
+    for (NSString *key in @[@"tabBarSelection", @"button", @"buttonPressed", @"leftButton", @"leftButtonPressed", @"backButton", @"backButtonPressed", @"actionButtonImage"]) {
+        NSDictionary *spec = ThemeIsPad() ? [artwork objectForKey:[key stringByAppendingString:@"Pad"]] : nil;
+        UIImage *image = [self artworkImageForSpec:(spec ?: [artwork objectForKey:key]) folder:folder];
         if (image != nil) {
             [assets setObject:image forKey:key];
         }
@@ -699,6 +892,124 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     artworkAssets = assets;
     artworkAssetsTheme = currentTheme;
     return artworkAssets;
+}
+
+
+- (UIImage *)artworkBarImage:(NSString *)key context:(ThemeBarContext)context {
+    if ([self artworkAssetsForCurrentTheme] == nil) {
+        return nil;
+    }
+    NSString *cacheKey = [NSString stringWithFormat:@"%@|%ld", key, (long)context];
+    id cached = [artworkBarImages objectForKey:cacheKey];
+    if (cached != nil) {
+        return cached == [NSNull null] ? nil : cached;
+    }
+    NSDictionary *artwork = [self artworkForTheme:currentTheme];
+    NSDictionary *spec = nil;
+    for (NSString *specKey in ThemeBarSpecKeys(key, context)) {
+        spec = [artwork objectForKey:specKey];
+        if (spec != nil) {
+            break;
+        }
+    }
+    UIImage *image = [self artworkImageForSpec:spec folder:[artwork objectForKey:@"folder"]];
+    BOOL background = [key isEqualToString:@"navigationBar"] || [key isEqualToString:@"tabBar"];
+    if (image != nil && background && context != ThemeBarContextPhone) {
+        NSValue *endCaps = [spec objectForKey:@"endCaps"];
+        image = [self stretchableImage:image capInsets:(endCaps != nil ? [endCaps UIEdgeInsetsValue] : UIEdgeInsetsZero)];
+    }
+    [artworkBarImages setObject:(image ?: [NSNull null]) forKey:cacheKey];
+    return image;
+}
+
+- (UIInterfaceOrientation)themeInterfaceOrientation {
+    if (hasPendingInterfaceOrientation) {
+        return pendingInterfaceOrientation;
+    }
+    return [[UIApplication sharedApplication] statusBarOrientation];
+}
+
+- (ThemeBarContext)screenBarContext {
+    if (!ThemeIsPad()) {
+        return ThemeBarContextPhone;
+    }
+    return UIInterfaceOrientationIsLandscape([self themeInterfaceOrientation]) ? ThemeBarContextPadLandscape : ThemeBarContextPadPortrait;
+}
+
+- (ThemeBarContext)barContextForNavigationBar:(UINavigationBar *)navigationBar {
+    if (!ThemeIsPad()) {
+        return ThemeBarContextPhone;
+    }
+    id delegate = navigationBar.delegate;
+    UIViewController *controller = [delegate isKindOfClass:[UIViewController class]] ? delegate : nil;
+    while (controller != nil) {
+        if (controller.modalPresentationStyle == UIModalPresentationFormSheet) {
+            return ThemeBarContextPadSheet;
+        }
+        controller = controller.parentViewController;
+    }
+    return [self screenBarContext];
+}
+
+- (void)setShadowImage:(UIImage *)image ofTabBar:(UITabBar *)tabBar {
+    if ([tabBar respondsToSelector:@selector(setShadowImage:)]) {
+        tabBar.shadowImage = image;
+    }
+}
+
+- (void)applyArtworkBarImagesToNavigationBar:(UINavigationBar *)navigationBar {
+    ThemeBarContext context = [self barContextForNavigationBar:navigationBar];
+    [navigationBar setBackgroundImage:[self artworkBarImage:@"navigationBar" context:context] forBarMetrics:UIBarMetricsDefault];
+    if ([navigationBar respondsToSelector:@selector(setShadowImage:)]) {
+        navigationBar.shadowImage = [self artworkBarImage:@"navigationBarShadow" context:context];
+    }
+}
+
+- (void)applyArtworkBarImagesToTabBar:(UITabBar *)tabBar {
+    ThemeBarContext context = [self screenBarContext];
+    tabBar.backgroundImage = [self artworkBarImage:@"tabBar" context:context];
+    [self setShadowImage:[self artworkBarImage:@"tabBarShadow" context:context] ofTabBar:tabBar];
+}
+
+- (void)applyArtworkBarImagesToAppearance {
+    ThemeBarContext context = [self screenBarContext];
+    [UINavigationBar.appearance setBackgroundImage:[self artworkBarImage:@"navigationBar" context:context] forBarMetrics:UIBarMetricsDefault];
+    if ([UINavigationBar instancesRespondToSelector:@selector(setShadowImage:)]) {
+        [UINavigationBar.appearance setShadowImage:[self artworkBarImage:@"navigationBarShadow" context:context]];
+    }
+    [UITabBar.appearance setBackgroundImage:[self artworkBarImage:@"tabBar" context:context]];
+    if ([UITabBar instancesRespondToSelector:@selector(setShadowImage:)]) {
+        [UITabBar.appearance setShadowImage:[self artworkBarImage:@"tabBarShadow" context:context]];
+    }
+}
+
+
+- (void)interfaceOrientationWillChange:(NSNotification *)notification {
+    NSNumber *orientation = [notification.userInfo objectForKey:UIApplicationStatusBarOrientationUserInfoKey];
+    if (orientation == nil) {
+        return;
+    }
+    hasPendingInterfaceOrientation = YES;
+    pendingInterfaceOrientation = (UIInterfaceOrientation)[orientation integerValue];
+    [self reapplyArtworkBarImages];
+    hasPendingInterfaceOrientation = NO;
+}
+
+- (void)interfaceOrientationDidChange:(NSNotification *)notification {
+    [self reapplyArtworkBarImages];
+}
+
+- (void)reapplyArtworkBarImages {
+    if (THEME_KILLSWITCH == 1 || [self artworkAssetsForCurrentTheme] == nil) {
+        return;
+    }
+    [self applyArtworkBarImagesToAppearance];
+    for (UINavigationBar *navigationBar in [artworkNavigationBars allObjects]) {
+        [self applyArtworkBarImagesToNavigationBar:navigationBar];
+    }
+    for (UITabBar *tabBar in [artworkTabBars allObjects]) {
+        [self applyArtworkBarImagesToTabBar:tabBar];
+    }
 }
 
 - (NSDictionary *)textAttributesForArtwork:(NSDictionary *)artwork prefix:(NSString *)prefix {
@@ -843,14 +1154,14 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     }
     artworkAppearanceTheme = currentTheme;
     NSDictionary *artwork = [self artworkForTheme:currentTheme];
-    NSDictionary *assets = [self artworkAssetsForCurrentTheme];
+    [self artworkAssetsForCurrentTheme];
     if (artwork == nil && !artworkThemeWasUsed) {
         return;
     }
     UINavigationBar *navigationBarAppearance = [UINavigationBar appearance];
     [navigationBarAppearance setTitleTextAttributes:[self textAttributesForArtwork:artwork prefix:@"title"]];
     if ([UINavigationBar instancesRespondToSelector:@selector(setShadowImage:)]) {
-        [navigationBarAppearance setShadowImage:[assets objectForKey:@"navigationBarShadow"]];
+        [navigationBarAppearance setShadowImage:[self artworkBarImage:@"navigationBarShadow" context:[self screenBarContext]]];
     }
     [self applyButtonArtworkToBarButtonItem:[UIBarButtonItem appearanceWhenContainedIn:[UINavigationBar class], nil] left:NO];
     for (UIBarButtonItem *item in [styledBarButtonItems allObjects]) {
@@ -861,7 +1172,7 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
 - (void)applyArtworkToNavigationBar:(UINavigationBar *)navigationBar {
     [self updateArtworkAppearanceIfNeeded];
     NSDictionary *artwork = [self artworkForTheme:currentTheme];
-    NSDictionary *assets = [self artworkAssetsForCurrentTheme];
+    [self artworkAssetsForCurrentTheme];
     NSString *appliedTheme = objc_getAssociatedObject(navigationBar, &kAppliedThemeKey);
     objc_setAssociatedObject(navigationBar, &kAppliedThemeKey, currentTheme, OBJC_ASSOCIATION_COPY_NONATOMIC);
     if (artwork == nil && !artworkThemeWasUsed) {
@@ -869,7 +1180,7 @@ static NSValue *ThemeOffset(CGFloat horizontal, CGFloat vertical) {
     }
     navigationBar.titleTextAttributes = [self textAttributesForArtwork:artwork prefix:@"title"];
     if ([navigationBar respondsToSelector:@selector(setShadowImage:)]) {
-        navigationBar.shadowImage = [assets objectForKey:@"navigationBarShadow"];
+        navigationBar.shadowImage = [self artworkBarImage:@"navigationBarShadow" context:[self barContextForNavigationBar:navigationBar]];
     }
     [self applyContentTopInsetBelowNavigationBar:navigationBar];
     [self applyArtworkToBarButtonItemsOfNavigationBar:navigationBar];

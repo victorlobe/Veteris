@@ -62,6 +62,7 @@
 "Category-Social_Networking" = "Redes Sociais";
 "Jungle" = "Floresta";
 "ServerContactError" = "Não foi possível estabelecer ligação ao servidor!";
+"ServerStarting" = "O servidor do Veteris está a reiniciar. O conteúdo será carregado automaticamente assim que o servidor estiver pronto.";
 "Category-Photography" = "Fotografia";
 "Queue" = "Lista de espera";
 "Cracking" = "A crackear";
@@ -192,3 +193,9 @@ NoErrorDetailsAvailable = "Não foram registados detalhes de diagnóstico.";
 "NoUpdates" = "Todas as apps estão atualizadas.";
 "CheckingForUpdates" = "A procurar atualizações...";
 "UpdatesCheckFailed" = "Não foi possível procurar atualizações.";
+"SnowfallAlertTitle" = "Ativar a neve a cair?";
+"SnowfallAlertMessage" = "A neve a cair pode tornar este dispositivo muito lento enquanto o separador Início estiver aberto.";
+"SnowfallAlertTurnOn" = "Ativar";
+"What's New" = "Novidades";
+"Next" = "Seguinte";
+"Launch" = "Abrir";

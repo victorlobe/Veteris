@@ -1011,7 +1011,7 @@
         <image name="categories.png" width="26" height="23"/>
         <image name="honoringElectimonBadge.png" width="188" height="188"/>
         <image name="updates.png" width="30" height="30"/>
-        <image name="veteris-home.png" width="544" height="1036"/>
+        <image name="veteris-home.png" width="134" height="255"/>
     </resources>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar"/>

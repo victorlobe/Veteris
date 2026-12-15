@@ -71,6 +71,15 @@
 "Queue" = "תור";
 "Home Icon Badge" = "תג סמל הבית";
 "Wide News (iPad)" = "חדשות ברוחב מלא (iPad)";
+"Seasonal" = "קישוטים עונתיים";
+"Choose which seasonal decorations Veteris shows." = "בחירת הקישוטים העונתיים ש Veteris מציג.";
+"Christmas" = "חג המולד";
+"Christmas Decorations" = "קישוטי חג המולד";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "קישוטי חג המולד מופיעים בכרטיסייה בית מ 1 בדצמבר ועד 6 בינואר.";
+"Snowfall" = "שלג יורד";
+"Stickers" = "מדבקות";
+"New Year" = "שנה חדשה";
+"Fireworks" = "זיקוקים";
 "Dev Menu" = "תפריט מפתח";
 "Normal" = "רגיל";
 "Notes" = "פתקים";
@@ -85,7 +94,7 @@
 "Reduced" = "מצומצם";
 "Currently Active" = "פעיל כעת";
 "Downloads" = "הורדות";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "במצב רגיל, אוטומטי מבצע שלוש הורדות עם שש התחברויות לכל הורדה. במצב מצומצם מתבצעת הורדה אחת עם ארבע התחברויות. השינוי חל על הורדות חדשות, ניסיונות חוזרים והורדות שחודשו.";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "במצב רגיל, אוטומטי מבצע שלוש הורדות עם עשר התחברויות לכל הורדה. במצב מצומצם מתבצעת הורדה אחת עם ארבע התחברויות. השינוי חל על הורדות חדשות, ניסיונות חוזרים והורדות שחודשו.";
 "Simultaneous Downloads" = "הורדות בו זמנית";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "מספר היישומים ש Veteris מוריד באותו זמן. שאר ההורדות ממתינות בתור.";
 "Connections per Download" = "התחברויות לכל הורדה";
@@ -121,3 +130,10 @@
 "Defaults" = "ברירת מחדל";
 "Last Updated" = "עדכון אחרון";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "השרת של Veteris יכול להפעיל או לכבות חלק מהתכונות. כאן אפשר לראות אילו מהן פעילות כרגע ומתי Veteris בדק לאחרונה. Veteris בודק בכל פעם שהוא נפתח או חוזר לחזית.";
+"General" = "כללי";
+"About" = "אודות";
+"Changelog" = "יומן שינויים";
+"Loading..." = "טוען...";
+"The changelog could not be loaded." = "לא ניתן לטעון את יומן השינויים.";
+"Try Again" = "נסה שוב";
+"Default" = "ברירת מחדל";

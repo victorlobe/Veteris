@@ -8,6 +8,7 @@
 
 #include <Foundation/NSBundle.h>
 #include <objc/NSObjCRuntime.h>
+#import <objc/runtime.h>
 #import "../../Clutch/ApplicationLister.h"
 #import "VAPIHelper.h"
 #import "../Protos/Application.h"
@@ -56,6 +57,9 @@ static NSString *const VAPI_CONFIG_SOURCE_KEY = @"client_config_source";
 static NSString *const VAPI_CONFIG_UPDATED_TEXT_KEY = @"client_config_updated_text";
 static const NSUInteger VAPIClientConfigIconScrollLimitDefault = 4;
 static const NSUInteger VAPIClientConfigIconScrollLimitMax = 16;
+static const NSTimeInterval VAPIContentRetryInterval = 5.0;
+static const NSUInteger VAPIContentRetryLimit = 24;
+static char VAPIContentRequestKey;
 static BOOL VAPIClientConfigLoaded = NO;
 static BOOL VAPIClientConfigIconsWhileScrolling = YES;
 static NSUInteger VAPIClientConfigIconScrollLimit = VAPIClientConfigIconScrollLimitDefault;
@@ -377,7 +381,7 @@ static NSString *VAPIDownloadIDForURL(NSString *url) {
             [request setValue:[reqHeaders valueForKey:key] forHeader:key];
         }
         request.finishBlock = ^(BBHTTPRequest *request) {
-            if ([request hasSuccessfulResponse] || request.responseStatusCode == 503) {
+            if ([request hasSuccessfulResponse]) {
                 dispatch_async(dispatch_get_main_queue(), ^{
                     completion(request.response.content, nil);
                 });
@@ -476,6 +480,50 @@ static NSString *VAPIDownloadIDForURL(NSString *url) {
     [self get:[VAPIHelper getApiBaseURL] path:path completion:completion];
 }
 
+static BOOL VAPIServerIsUnavailable(NSError *error) {
+    NSInteger code = error.code;
+    return code == 502 || code == 503 || code == 504 || (code >= 520 && code <= 530);
+}
+
+- (void)getContent:(NSString *)path controller:(UIViewController *)controller completion:(void (^)(NSData *data, NSError *error))completion {
+    NSObject *request = [[NSObject alloc] init];
+    objc_setAssociatedObject(controller, &VAPIContentRequestKey, request, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    [self loadContent:path controller:controller request:request attempt:0 completion:completion];
+}
+
+- (void)loadContent:(NSString *)path controller:(UIViewController *)controller request:(NSObject *)request attempt:(NSUInteger)attempt completion:(void (^)(NSData *data, NSError *error))completion {
+    [self getMessage:path completion:^(NSData *data, NSError *error) {
+        if (error == nil) {
+            completion(data, nil);
+            return;
+        }
+        if (!VAPIServerIsUnavailable(error) || attempt >= VAPIContentRetryLimit) {
+            alert(NSLocalizedString(@"Oops", nil), NSLocalizedString(@"ServerContactError", nil), VAPIHelperErrorNetwork);
+            completion(nil, error);
+            return;
+        }
+        if (attempt == 0) {
+            NSString *message = NSLocalizedStringWithDefaultValue(@"ServerStarting", nil, [NSBundle mainBundle], @"The Veteris server is restarting. The content will load automatically as soon as the server is ready.", nil);
+            alert(NSLocalizedString(@"Oops", nil), message, VAPIHelperErrorNetwork);
+            completion(nil, error);
+        }
+        [self retryContent:path controller:controller request:request attempt:attempt + 1 completion:completion];
+    }];
+}
+
+- (void)retryContent:(NSString *)path controller:(UIViewController *)controller request:(NSObject *)request attempt:(NSUInteger)attempt completion:(void (^)(NSData *data, NSError *error))completion {
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(VAPIContentRetryInterval * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        if (objc_getAssociatedObject(controller, &VAPIContentRequestKey) != request) {
+            return;
+        }
+        if ([controller isViewLoaded] && controller.view.window != nil) {
+            debugLog(@"Retrying %@ (%lu)", path, (unsigned long)attempt);
+            [self loadContent:path controller:controller request:request attempt:attempt completion:completion];
+        } else if (controller.parentViewController != nil && attempt < VAPIContentRetryLimit) {
+            [self retryContent:path controller:controller request:request attempt:attempt + 1 completion:completion];
+        }
+    });
+}
 
 
 - (void)postMessage:(NSString *)path data:(NSData *)data contentType:(NSString *)contentType completion:(void (^)(NSData *data, NSError *error))completion {

@@ -64,6 +64,15 @@
 "Queue" = "Sıra";
 "Home Icon Badge" = "Ana ekran simgesi rozeti";
 "Wide News (iPad)" = "Tam genişlikte haberler (iPad)";
+"Seasonal" = "Mevsimsel Süsler";
+"Choose which seasonal decorations Veteris shows." = "Veteris’te hangi mevsimsel süslerin görüneceğini seçin.";
+"Christmas" = "Noel";
+"Christmas Decorations" = "Noel Süsleri";
+"Christmas decorations appear on the Home tab from December 1 to January 6." = "Noel süsleri 1 Aralık’tan 6 Ocak’a kadar Ana Sayfa sekmesinde görünür.";
+"Snowfall" = "Kar Yağışı";
+"Stickers" = "Çıkartmalar";
+"New Year" = "Yılbaşı";
+"Fireworks" = "Havai fişek";
 "Reset" = "Sıfırla";
 "Reset Veteris" = "Veteris sıfırla";
 "Reset All" = "Tümünü sıfırla";
@@ -84,7 +93,7 @@
 "Reduced" = "Azaltılmış";
 "Currently Active" = "Şu An Etkin";
 "Downloads" = "İndirmeler";
-"Automatic uses 3 downloads with 6 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "Normal ayarında Otomatik, her biri altı bağlantı kullanan üç indirme yapar. Azaltılmış ayarında dört bağlantı kullanan tek bir indirme yapar. Değişiklik yeni, yeniden denenen ve sürdürülen indirmelere uygulanır.";
+"Automatic uses 3 downloads with 10 connections each in Normal, and 1 download with 4 connections in Reduced. Changes apply to new, retried, and resumed downloads." = "Normal ayarında Otomatik, her biri on bağlantı kullanan üç indirme yapar. Azaltılmış ayarında dört bağlantı kullanan tek bir indirme yapar. Değişiklik yeni, yeniden denenen ve sürdürülen indirmelere uygulanır.";
 "Simultaneous Downloads" = "Eşzamanlı İndirmeler";
 "How many apps Veteris downloads at the same time. Further downloads wait in the queue." = "Veteris’in aynı anda indirdiği uygulama sayısı. Diğer indirmeler sırada bekler.";
 "Connections per Download" = "İndirme Başına Bağlantı";
@@ -120,3 +129,10 @@
 "Defaults" = "Varsayılanlar";
 "Last Updated" = "Son Güncelleme";
 "The Veteris server can turn some features on or off. Here you can see which ones are currently active and when Veteris last checked. Veteris checks each time it opens or returns to the foreground." = "Veteris sunucusu bazı özellikleri açıp kapatabilir. Burada hangilerinin şu anda etkin olduğunu ve Veteris'in en son ne zaman kontrol ettiğini görebilirsiniz. Veteris her açıldığında veya ön plana döndüğünde kontrol eder.";
+"General" = "Genel";
+"About" = "Hakkında";
+"Changelog" = "Değişiklik Günlüğü";
+"Loading..." = "Yükleniyor...";
+"The changelog could not be loaded." = "Değişiklik günlüğü yüklenemedi.";
+"Try Again" = "Yeniden dene";
+"Default" = "Varsayılan";
