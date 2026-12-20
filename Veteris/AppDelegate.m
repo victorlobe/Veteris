@@ -122,6 +122,122 @@ static void VeterisShowAppSyncAlertIfNeeded(void) {
     [alert show];
 }
 
+static BOOL isiPad(void) {
+    char machine[64] = {0};
+    size_t size = sizeof(machine) - 1;
+    if (sysctlbyname("hw.machine", machine, &size, NULL, 0) != 0) {
+        return NO;
+    }
+    return strncmp(machine, "iPad", 4) == 0;
+}
+
+static BOOL VeterisIPhoneLayoutIsForcedOnPad(void) {
+    return isiPad() && UI_USER_INTERFACE_IDIOM() != UIUserInterfaceIdiomPad;
+}
+
+static NSString *const VeterisFullForcePreferencesPath = @"/var/mobile/Library/Preferences/com.booleanmagic.fullforce.plist";
+static NSString *const VeterisFullForceDomain = @"com.booleanmagic.fullforce";
+static NSString *const VeterisFullForceChangeNotification = @"com.booleanmagic.fullforce.settingschanged";
+
+static NSString *VeterisFullForceEnabledKey(void) {
+    return [@"FFEnabled-" stringByAppendingString:[[NSBundle mainBundle] bundleIdentifier]];
+}
+
+static BOOL VeterisFullForceIsEnabledForVeteris(void) {
+    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:VeterisFullForcePreferencesPath];
+    id value = [preferences objectForKey:VeterisFullForceEnabledKey()];
+    return [value respondsToSelector:@selector(boolValue)] && [value boolValue];
+}
+
+static BOOL VeterisTurnOffFullForceForVeteris(void) {
+    NSString *key = VeterisFullForceEnabledKey();
+    CFPreferencesSetAppValue((__bridge CFStringRef)key, NULL, (__bridge CFStringRef)VeterisFullForceDomain);
+    CFPreferencesAppSynchronize((__bridge CFStringRef)VeterisFullForceDomain);
+    NSMutableDictionary *preferences = [NSMutableDictionary dictionaryWithContentsOfFile:VeterisFullForcePreferencesPath];
+    if ([preferences objectForKey:key] != nil) {
+        [preferences removeObjectForKey:key];
+        [preferences writeToFile:VeterisFullForcePreferencesPath atomically:YES];
+    }
+    CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+                                         (__bridge CFStringRef)VeterisFullForceChangeNotification, NULL, NULL, true);
+    return !VeterisFullForceIsEnabledForVeteris();
+}
+
+enum {
+    VeterisFullForceAlertTag = 7301,
+    VeterisFullForceFailedAlertTag = 7302
+};
+
+@interface VeterisFullForceAlertDelegate : NSObject <UIAlertViewDelegate>
+@end
+
+@implementation VeterisFullForceAlertDelegate
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (alertView.tag != VeterisFullForceAlertTag || buttonIndex == [alertView cancelButtonIndex]) {
+        return;
+    }
+    if (VeterisTurnOffFullForceForVeteris()) {
+        exit(0);
+    }
+    UIAlertView *failedAlert = [[UIAlertView alloc] initWithTitle:NSLocalizedStringWithDefaultValue(@"ForcedIPhoneLayoutTitle", nil, [NSBundle mainBundle], @"Turn Off FullForce for Veteris", nil)
+                                                          message:NSLocalizedStringWithDefaultValue(@"ForcedIPhoneLayoutTurnOffFailed", nil, [NSBundle mainBundle], @"Veteris could not change the FullForce settings. Uninstalling FullForce in Cydia also fixes the layout.", nil)
+                                                         delegate:nil
+                                                cancelButtonTitle:NSLocalizedString(@"OK", nil)
+                                                otherButtonTitles:nil];
+    failedAlert.tag = VeterisFullForceFailedAlertTag;
+    [failedAlert show];
+}
+
+@end
+
+static VeterisFullForceAlertDelegate *VeterisSharedFullForceAlertDelegate(void) {
+    static VeterisFullForceAlertDelegate *delegate = nil;
+    if (delegate == nil) {
+        delegate = [[VeterisFullForceAlertDelegate alloc] init];
+    }
+    return delegate;
+}
+
+static NSString *const VeterisForcedIPhoneLayoutAlertDayKey = @"VeterisForcedIPhoneLayoutAlertDay";
+
+static NSString *VeterisCurrentDayString(void) {
+    NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+    [formatter setLocale:[[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"]];
+    [formatter setDateFormat:@"yyyy-MM-dd"];
+    return [formatter stringFromDate:[NSDate date]];
+}
+
+static void VeterisShowForcedIPhoneLayoutAlertIfNeeded(void) {
+    if (!VeterisIPhoneLayoutIsForcedOnPad()) {
+        return;
+    }
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSString *today = VeterisCurrentDayString();
+    if ([today isEqualToString:[defaults stringForKey:VeterisForcedIPhoneLayoutAlertDayKey]]) {
+        return;
+    }
+    [defaults setObject:today forKey:VeterisForcedIPhoneLayoutAlertDayKey];
+    [defaults synchronize];
+    NSString *title = NSLocalizedStringWithDefaultValue(@"ForcedIPhoneLayoutTitle", nil, [NSBundle mainBundle], @"Turn Off FullForce for Veteris", nil);
+    UIAlertView *alert = nil;
+    if (VeterisFullForceIsEnabledForVeteris()) {
+        alert = [[UIAlertView alloc] initWithTitle:title
+                                           message:NSLocalizedStringWithDefaultValue(@"ForcedIPhoneLayoutFullForceMessage", nil, [NSBundle mainBundle], @"You no longer need FullForce for Veteris, because it now supports iPad on its own. FullForce now breaks the Veteris layout. Turn it off to get the full iPad layout. Veteris will close, then open it again.", nil)
+                                          delegate:VeterisSharedFullForceAlertDelegate()
+                                 cancelButtonTitle:NSLocalizedString(@"Cancel", nil)
+                                 otherButtonTitles:NSLocalizedStringWithDefaultValue(@"ForcedIPhoneLayoutTurnOff", nil, [NSBundle mainBundle], @"Turn Off", nil), nil];
+        alert.tag = VeterisFullForceAlertTag;
+    } else {
+        alert = [[UIAlertView alloc] initWithTitle:title
+                                           message:NSLocalizedStringWithDefaultValue(@"ForcedIPhoneLayoutMessage", nil, [NSBundle mainBundle], @"Veteris now supports iPad, but a tweak like FullForce is forcing its iPhone layout. Turn off that tweak for Veteris, then open Veteris again.", nil)
+                                          delegate:nil
+                                 cancelButtonTitle:NSLocalizedString(@"OK", nil)
+                                 otherButtonTitles:nil];
+    }
+    [alert show];
+}
+
 static NSString *VeterisURLDecodedString(NSString *value) {
     if (value == nil) {
         return nil;
@@ -431,6 +547,7 @@ static UIImage *VeterisTintedImage(UIImage *image, UIColor *color) {
         [self selectTabWithIdentifier:VeterisDownloadsTabIdentifier inTabBarController:(UITabBarController *)self.window.rootViewController];
     }
     VeterisShowAppSyncAlertIfNeeded();
+    VeterisShowForcedIPhoneLayoutAlertIfNeeded();
 
 #ifdef DEBUG
     [DebugTextView attachToWindow:self.window];
