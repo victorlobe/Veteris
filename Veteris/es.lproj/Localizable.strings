@@ -152,6 +152,8 @@
 "InstallFailureReason" = "Motivo del error: %@";
 "InstallFailureRecovery" = "Sugerencia de solución: %@";
 "InstallFailureUnderlying" = "Error subyacente: %@";
+"InstallFailureInstallerError" = "Error del instalador: %@";
+"InstallFailureInstallerDetails" = "Detalles del instalador: %@";
 "InstallFailureInstallerUnavailable" = "El instalador del sistema no está disponible en este dispositivo, por lo que Veteris no puede instalar apps aquí.";
 ShowErrorDetails = "Ver detalles del error";
 ErrorDetails = "Detalles del error";

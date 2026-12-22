@@ -153,6 +153,8 @@
 "InstallFailureReason" = "סיבת הכשל: %@";
 "InstallFailureRecovery" = "הצעה לפתרון: %@";
 "InstallFailureUnderlying" = "השגיאה המקורית: %@";
+"InstallFailureInstallerError" = "שגיאת המתקין: %@";
+"InstallFailureInstallerDetails" = "פרטים מהמתקין: %@";
 "InstallFailureInstallerUnavailable" = "מתקין המערכת אינו זמין במכשיר זה, ולכן Veteris אינו יכול להתקין כאן אפליקציות.";
 ShowErrorDetails = "הצגת פרטי השגיאה";
 ErrorDetails = "פרטי השגיאה";

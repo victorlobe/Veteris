@@ -152,6 +152,8 @@
 "InstallFailureReason" = "سبب الفشل: %@";
 "InstallFailureRecovery" = "اقتراح للحل: %@";
 "InstallFailureUnderlying" = "الخطأ الأصلي: %@";
+"InstallFailureInstallerError" = "خطأ المثبّت: %@";
+"InstallFailureInstallerDetails" = "تفاصيل المثبّت: %@";
 "InstallFailureInstallerUnavailable" = "مثبّت النظام غير متاح على هذا الجهاز، لذلك لا يمكن لـ Veteris تثبيت التطبيقات هنا.";
 ShowErrorDetails = "عرض تفاصيل الخطأ";
 ErrorDetails = "تفاصيل الخطأ";

@@ -330,6 +330,20 @@ static NSString *VAPIDownloadIDForURL(NSString *url) {
     return hex;
 }
 
+static void VAPISendDownloadPing(NSDictionary *fields) {
+    NSMutableArray *items = [NSMutableArray array];
+    for (NSString *key in fields) {
+        [items addObject:[NSString stringWithFormat:@"%@=%@", key, VAPIQueryEscape([fields objectForKey:key])]];
+    }
+
+    NSString *path = [NSString stringWithFormat:@"analytics/download?%@", [items componentsJoinedByString:@"&"]];
+    [VAPISS getMessage:path completion:^(NSData *data, NSError *error) {
+        if (error != nil) {
+            debugLog(@"Download analytics failed: %@", error.localizedDescription);
+        }
+    }];
+}
+
 + (void)trackDownloadStartForApplication:(YZApplication *)application url:(NSString *)url downloadOnly:(BOOL)downloadOnly {
     if (application == nil || url == nil || [url length] == 0) {
         return;
@@ -346,17 +360,29 @@ static NSString *VAPIDownloadIDForURL(NSString *url) {
         @"size_bytes" : [NSString stringWithFormat:@"%llu", application.sizeBytes],
         @"download_only" : downloadOnly ? @"1" : @"0",
     };
-    NSMutableArray *items = [NSMutableArray array];
-    for (NSString *key in fields) {
-        [items addObject:[NSString stringWithFormat:@"%@=%@", key, VAPIQueryEscape([fields objectForKey:key])]];
-    }
+    VAPISendDownloadPing(fields);
+}
 
-    NSString *path = [NSString stringWithFormat:@"analytics/download?%@", [items componentsJoinedByString:@"&"]];
-    [VAPISS getMessage:path completion:^(NSData *data, NSError *error) {
-        if (error != nil) {
-            debugLog(@"Download analytics failed: %@", error.localizedDescription);
++ (void)trackFailure:(NSString *)event application:(YZApplication *)application url:(NSString *)url report:(NSDictionary *)report {
+    if (![VAPIHelper isAnalyticsEnabled] || report == nil) {
+        return;
+    }
+    NSMutableDictionary *fields = [report mutableCopy];
+    [fields setObject:event forKey:@"event"];
+    [fields setObject:application.bundleID ?: @"" forKey:@"bundle_id"];
+    [fields setObject:application.name ?: @"" forKey:@"app_name"];
+    [fields setObject:application.version ?: @"" forKey:@"version"];
+    [fields setObject:application.minimumOS ?: @"" forKey:@"min_ios"];
+    if ([url length] > 0) {
+        [fields setObject:VAPIDownloadIDForURL(url) forKey:@"download_id"];
+    }
+    for (NSString *key in @[@"error_description", @"reason"]) {
+        NSString *text = [fields objectForKey:key];
+        if ([text length] > 600) {
+            [fields setObject:[text substringToIndex:600] forKey:key];
         }
-    }];
+    }
+    VAPISendDownloadPing(fields);
 }
 
 #define VAPI_USE_BBHTTP_DIRECT

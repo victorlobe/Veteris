@@ -535,13 +535,15 @@ static NSString *YZQueueDownloadURLForApplication(YZApplication *yzApp) {
         }
         [VAPISS clearMemoryCaches];
         NSString *errorDetails = nil;
-        BOOL installed = [YZQueueOps installIPA:path errorDetails:&errorDetails];
+        NSDictionary *failureReport = nil;
+        BOOL installed = [YZQueueOps installIPA:path errorDetails:&errorDetails failureReport:&failureReport];
         dispatch_async(dispatch_get_main_queue(), ^{
             if (installed) {
                 appRep.state = YZRepStateInstalled;
             } else {
                 appRep.errorDetails = errorDetails;
                 appRep.state = YZRepStateFailed;
+                [VAPIHelper trackFailure:@"install_failure" application:appRep.application url:appRep.sourceURL report:failureReport];
             }
             [self schedulePump];
         });

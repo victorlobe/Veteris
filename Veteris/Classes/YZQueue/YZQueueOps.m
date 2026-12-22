@@ -48,6 +48,8 @@ static void YZFailDownload(YZQueueRep *parent, NSUInteger generation, NSString *
     parent.downloadTask = nil;
     parent.request = nil;
     parent.state = YZRepStateFailed;
+    NSDictionary *report = [NSDictionary dictionaryWithObject:reason ?: @"" forKey:@"reason"];
+    [VAPIHelper trackFailure:@"download_failure" application:parent.application url:parent.sourceURL report:report];
 }
 
 static void YZClearLowMemoryCachesAfterDownload(void) {
@@ -91,6 +93,15 @@ static BOOL YZWorkspaceCanInstallApplications(void) {
     return workspaceClass != Nil && [workspaceClass instancesRespondToSelector:@selector(installApplication:withOptions:error:)];
 }
 
+static NSString *YZInstallerUserInfoString(NSError *error, NSString *key) {
+    id value = [error.userInfo objectForKey:key];
+    if (value == nil || value == [NSNull null]) {
+        return nil;
+    }
+    NSString *string = [value description];
+    return [string length] > 0 ? string : nil;
+}
+
 static NSString *YZInstallErrorDetails(NSError *error, BOOL legacyInstaller, int result, int savedErrno) {
     NSMutableArray *lines = [NSMutableArray array];
     NSString *description = [error localizedDescription];
@@ -120,8 +131,42 @@ static NSString *YZInstallErrorDetails(NSError *error, BOOL legacyInstaller, int
         if ([underlyingError isKindOfClass:[NSError class]] && [[underlyingError localizedDescription] length] > 0) {
             [lines addObject:[NSString stringWithFormat:NSLocalizedString(@"InstallFailureUnderlying", nil), [underlyingError localizedDescription]]];
         }
+
+        NSString *installerError = YZInstallerUserInfoString(error, @"Error");
+        if (installerError != nil) {
+            [lines addObject:[NSString stringWithFormat:NSLocalizedStringWithDefaultValue(@"InstallFailureInstallerError", nil, [NSBundle mainBundle], @"Installer error: %@", nil), installerError]];
+        }
+        NSString *installerDescription = YZInstallerUserInfoString(error, @"ErrorDescription");
+        if (installerDescription != nil) {
+            [lines addObject:[NSString stringWithFormat:NSLocalizedStringWithDefaultValue(@"InstallFailureInstallerDetails", nil, [NSBundle mainBundle], @"Installer details: %@", nil), installerDescription]];
+        }
     }
     return [lines componentsJoinedByString:@"\n"];
+}
+
+static NSDictionary *YZInstallFailureReport(NSError *error, BOOL legacyInstaller, int result, int savedErrno) {
+    NSMutableDictionary *report = [NSMutableDictionary dictionary];
+    if (legacyInstaller) {
+        [report setObject:@"mobileinstallation" forKey:@"installer"];
+        [report setObject:[NSString stringWithFormat:@"%d", result] forKey:@"installer_result"];
+        [report setObject:[NSString stringWithFormat:@"%d", savedErrno] forKey:@"installer_errno"];
+        return report;
+    }
+    [report setObject:@"workspace" forKey:@"installer"];
+    if (error == nil) {
+        return report;
+    }
+    [report setObject:error.domain ?: @"" forKey:@"error_domain"];
+    [report setObject:[NSString stringWithFormat:@"%ld", (long)error.code] forKey:@"error_code"];
+    NSString *installerError = YZInstallerUserInfoString(error, @"Error");
+    if (installerError != nil) {
+        [report setObject:installerError forKey:@"error_name"];
+    }
+    NSString *description = YZInstallerUserInfoString(error, @"ErrorDescription") ?: [error localizedDescription];
+    if ([description length] > 0) {
+        [report setObject:description forKey:@"error_description"];
+    }
+    return report;
 }
 
 static NSString *YZArchiveEscapedDownloadPath(NSString *path) {
@@ -554,14 +599,20 @@ static void YZLogDownloadTelemetry(YZQueueRep *parent,
 
 @implementation YZQueueOps
 #pragma mark - Main Methods
-+ (BOOL)installIPA:(NSString *)filePath errorDetails:(NSString **)errorDetails {
++ (BOOL)installIPA:(NSString *)filePath errorDetails:(NSString **)errorDetails failureReport:(NSDictionary **)failureReport {
     if (errorDetails != NULL) {
         *errorDetails = nil;
+    }
+    if (failureReport != NULL) {
+        *failureReport = nil;
     }
     if (![YZQueueOps doesPathExist:filePath]) {
         debugLog(@"File does not exist at path but skipping: %@", filePath);
         if (errorDetails != NULL) {
             *errorDetails = NSLocalizedString(@"InstallFailureMissingIPA", nil);
+        }
+        if (failureReport != NULL) {
+            *failureReport = @{@"installer" : @"none", @"error_name" : @"MissingIPA"};
         }
         return false;
     }
@@ -579,6 +630,9 @@ static void YZLogDownloadTelemetry(YZQueueRep *parent,
             YZDownloadLog(@"no system installer available path=%@", filePath);
             if (errorDetails != NULL) {
                 *errorDetails = NSLocalizedStringWithDefaultValue(@"InstallFailureInstallerUnavailable", nil, [NSBundle mainBundle], @"The system installer is not available on this device, so Veteris cannot install apps here.", nil);
+            }
+            if (failureReport != NULL) {
+                *failureReport = @{@"installer" : @"none", @"error_name" : @"InstallerUnavailable"};
             }
             return false;
         }
@@ -606,8 +660,13 @@ static void YZLogDownloadTelemetry(YZQueueRep *parent,
     BOOL success = (ret == 0);
     if (success) {
         [self removeFileAt:filePath];
-    } else if (errorDetails != NULL) {
-        *errorDetails = YZInstallErrorDetails(installError, legacyInstaller, ret, savedErrno);
+    } else {
+        if (errorDetails != NULL) {
+            *errorDetails = YZInstallErrorDetails(installError, legacyInstaller, ret, savedErrno);
+        }
+        if (failureReport != NULL) {
+            *failureReport = YZInstallFailureReport(installError, legacyInstaller, ret, savedErrno);
+        }
     }
     return success;
 }

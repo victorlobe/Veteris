@@ -54,6 +54,7 @@
 + (NSUInteger)listIconScrollRequestLimit;
 + (NSDictionary *)getHeaders;
 + (void)trackDownloadStartForApplication:(YZApplication *)application url:(NSString *)url downloadOnly:(BOOL)downloadOnly;
++ (void)trackFailure:(NSString *)event application:(YZApplication *)application url:(NSString *)url report:(NSDictionary *)report;
 + (void)showWhatsNewIfNeeded;
 @property (strong, nonatomic) NSString *VAPIDeviceString;
 @end

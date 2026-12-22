@@ -152,6 +152,8 @@
 "InstallFailureReason" = "Hata nedeni: %@";
 "InstallFailureRecovery" = "Çözüm önerisi: %@";
 "InstallFailureUnderlying" = "Asıl hata: %@";
+"InstallFailureInstallerError" = "Yükleyici hatası: %@";
+"InstallFailureInstallerDetails" = "Yükleyici ayrıntıları: %@";
 "InstallFailureInstallerUnavailable" = "Sistem yükleyicisi bu cihazda kullanılamıyor, bu yüzden Veteris burada uygulama yükleyemez.";
 ShowErrorDetails = "Hata ayrıntılarını göster";
 ErrorDetails = "Hata ayrıntıları";

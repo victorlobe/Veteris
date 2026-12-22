@@ -153,6 +153,8 @@
 "InstallFailureReason" = "Przyczyna niepowodzenia: %@";
 "InstallFailureRecovery" = "Proponowane rozwiązanie: %@";
 "InstallFailureUnderlying" = "Błąd źródłowy: %@";
+"InstallFailureInstallerError" = "Błąd instalatora: %@";
+"InstallFailureInstallerDetails" = "Szczegóły instalatora: %@";
 "InstallFailureInstallerUnavailable" = "Instalator systemowy nie jest dostępny na tym urządzeniu, dlatego Veteris nie może tu instalować aplikacji.";
 ShowErrorDetails = "Pokaż szczegóły błędu";
 ErrorDetails = "Szczegóły błędu";

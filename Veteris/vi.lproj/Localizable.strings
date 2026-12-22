@@ -140,6 +140,8 @@
 "InstallFailureReason" = "Nguyên nhân lỗi: %@";
 "InstallFailureRecovery" = "Gợi ý khắc phục: %@";
 "InstallFailureUnderlying" = "Lỗi gốc: %@";
+"InstallFailureInstallerError" = "Lỗi trình cài đặt: %@";
+"InstallFailureInstallerDetails" = "Chi tiết từ trình cài đặt: %@";
 "InstallFailureInstallerUnavailable" = "Trình cài đặt hệ thống không khả dụng trên thiết bị này, vì vậy Veteris không thể cài đặt ứng dụng tại đây.";
 ShowErrorDetails = "Hiển thị chi tiết lỗi";
 ErrorDetails = "Chi tiết lỗi";

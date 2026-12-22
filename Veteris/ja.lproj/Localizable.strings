@@ -153,6 +153,8 @@
 "InstallFailureReason" = "失敗の理由: %@";
 "InstallFailureRecovery" = "対処方法: %@";
 "InstallFailureUnderlying" = "元のエラー: %@";
+"InstallFailureInstallerError" = "インストーラのエラー: %@";
+"InstallFailureInstallerDetails" = "インストーラの詳細: %@";
 "InstallFailureInstallerUnavailable" = "このデバイスではシステムのインストーラを利用できないため、Veteris はここでアプリをインストールできません。";
 ShowErrorDetails = "エラーの詳細を表示";
 ErrorDetails = "エラーの詳細";
