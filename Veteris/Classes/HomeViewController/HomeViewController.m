@@ -39,6 +39,7 @@
     NSString *currentBadgeName;
     CGFloat newsTableNarrowWidth;
     VeterisHomeStickers *stickerView;
+    BOOL observing;
 }
 @synthesize backgroundImage;
 
@@ -146,10 +147,25 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
     if (!christmas || ![self settingEnabledByDefault:VeterisChristmasStickersKey]) {
         [stickerView removeFromSuperview];
         stickerView = nil;
-    } else if (stickerView == nil) {
+    } else if (stickerView.superview != self.view) {
         stickerView = [[VeterisHomeStickers alloc] initWithFrame:CGRectZero];
         [self.view insertSubview:stickerView aboveSubview:self.backgroundView];
         [self layoutStickers];
+    }
+}
+
+- (void)pauseSnow:(NSNotification *)notification
+{
+    if ([self isViewLoaded]) {
+        [self.view.snowView endSnowAnimation];
+    }
+}
+
+- (void)resumeSnow:(NSNotification *)notification
+{
+    if ([self isViewLoaded]) {
+        [self.view.snowView endSnowAnimation];
+        [self.view.snowView beginSnowAnimation];
     }
 }
 
@@ -208,11 +224,21 @@ static CGFloat const VeterisHomeBadgeOffsetY = 21.0 - 20.0;
 
     settingsButton = [[UIBarButtonItem alloc] initWithTitle:NSLocalizedString(@"Settings", nil) style:UIBarButtonItemStylePlain target:self action:@selector(showSettings)];
     self.navigationItem.leftBarButtonItem = settingsButton;
+    if (!observing) {
+        observing = YES;
+        [self observeNotifications];
+    }
+}
+
+- (void)observeNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(reconfigure:) name:kPleaseReloadThemes object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(loadNews:) name:UIApplicationWillEnterForegroundNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(settingChanged:) name:kIASKAppSettingChanged object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(homeBadgesChanged:) name:VeterisHomeBadgesDidChangeNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(fireworksChanged:) name:VeterisNewYearFireworksDidChangeNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pauseSnow:) name:UIApplicationDidEnterBackgroundNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(resumeSnow:) name:UIApplicationWillEnterForegroundNotification object:nil];
 }
 
 - (void)viewDidLayoutSubviews

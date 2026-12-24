@@ -1136,6 +1136,7 @@ static void YZTLSStoreSession(mbedtls_ssl_context *ssl, NSString *key) {
                  error:(NSError **)error {
     unsigned long long written = 0;
     BOOL ok = YES;
+    NSError *streamError = nil;
     if ([bodyPrefix length] > 0) {
         NSData *data = bodyPrefix;
         if (limit > 0 && [data length] > limit) {
@@ -1143,9 +1144,7 @@ static void YZTLSStoreSession(mbedtls_ssl_context *ssl, NSString *key) {
         }
         if (!YZTLSWriteData(file, data)) {
             ok = NO;
-            if (error != NULL) {
-                *error = [self errorWithCode:-12 description:@"Could not write to disk"];
-            }
+            streamError = [self errorWithCode:-12 description:@"Could not write to disk"];
         } else {
             written += [data length];
             if (progress != nil) {
@@ -1169,17 +1168,15 @@ static void YZTLSStoreSession(mbedtls_ssl_context *ssl, NSString *key) {
             }
             if (ret < 0) {
                 ok = NO;
-                if (error != NULL && !self.cancelled) {
+                if (!self.cancelled) {
                     NSString *description = ret == MBEDTLS_ERR_SSL_TIMEOUT ? @"Connection timed out" : [self tlsErrorString:ret];
-                    *error = [self errorWithCode:ret description:description];
+                    streamError = [self errorWithCode:ret description:description];
                 }
                 break;
             }
             if (!YZTLSWriteData(file, [NSData dataWithBytesNoCopy:buffer length:(NSUInteger)ret freeWhenDone:NO])) {
                 ok = NO;
-                if (error != NULL) {
-                    *error = [self errorWithCode:-12 description:@"Could not write to disk"];
-                }
+                streamError = [self errorWithCode:-12 description:@"Could not write to disk"];
                 break;
             }
             written += (unsigned long long)ret;
@@ -1187,6 +1184,9 @@ static void YZTLSStoreSession(mbedtls_ssl_context *ssl, NSString *key) {
                 progress(written);
             }
         }
+    }
+    if (error != NULL && streamError != nil) {
+        *error = streamError;
     }
     if (writtenOut != NULL) {
         *writtenOut = written;

@@ -16,6 +16,9 @@
 #import "Classes/VAPIHelper/VAPIHelper.h"
 #import "Classes/ThemeManager/ThemeManager.h"
 
+void VeterisShowAppSyncAlertForInstallIfNeeded(void);
+BOOL VeterisAuthIsLoaded(void);
+
 @interface AppDelegate : UIResponder<UIApplicationDelegate,UINavigationControllerDelegate,UITabBarControllerDelegate>
 @property (strong, nonatomic) UIWindow *window;
 #ifdef DEBUG

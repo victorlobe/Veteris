@@ -8,6 +8,7 @@
 
 #import "AppDelegate.h"
 #include <sys/sysctl.h>
+#include <mach-o/dyld.h>
 #import "Classes/VAPIHelper/VAPIHelper.h"
 #import "Classes/QueueTableViewController/QueueTableViewController.h"
 #import "Clutch/ZipArchive.h"
@@ -59,6 +60,7 @@ static NSString *const VeterisUpdatesTabIdentifier = @"Updates";
 static NSString *const VeterisShuffleTabIdentifier = @"Shuffle";
 static NSString *const VeterisAppSyncAlertIgnoreDateKey = @"VeterisAppSyncAlertIgnoreDate";
 static const NSTimeInterval VeterisAppSyncAlertIgnoreDuration = 24.0 * 60.0 * 60.0;
+static BOOL VeterisAppSyncAlertIsShowing = NO;
 
 @interface VeterisAppSyncAlertDelegate : NSObject <UIAlertViewDelegate>
 @end
@@ -71,6 +73,10 @@ static const NSTimeInterval VeterisAppSyncAlertIgnoreDuration = 24.0 * 60.0 * 60
                                                   forKey:VeterisAppSyncAlertIgnoreDateKey];
         [[NSUserDefaults standardUserDefaults] synchronize];
     }
+}
+
+- (void)alertView:(UIAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex {
+    VeterisAppSyncAlertIsShowing = NO;
 }
 
 @end
@@ -105,21 +111,28 @@ static BOOL VeterisIsIOS5OrNewer(void) {
     return [components count] > 0 && [[components objectAtIndex:0] integerValue] >= 5;
 }
 
-static void VeterisShowAppSyncAlertIfNeeded(void) {
-    id ignoredAtValue = [[NSUserDefaults standardUserDefaults] objectForKey:VeterisAppSyncAlertIgnoreDateKey];
-    NSTimeInterval ignoredAt = [ignoredAtValue respondsToSelector:@selector(doubleValue)] ? [ignoredAtValue doubleValue] : 0.0;
-    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
-    if (!VeterisIsIOS5OrNewer() || VeterisAppSyncIsInstalled() ||
-        (ignoredAt > 0.0 && now - ignoredAt < VeterisAppSyncAlertIgnoreDuration)) {
+void VeterisShowAppSyncAlertForInstallIfNeeded(void) {
+    if (VeterisAppSyncAlertIsShowing || !VeterisIsIOS5OrNewer() || VeterisAppSyncIsInstalled()) {
         return;
     }
 
+    VeterisAppSyncAlertIsShowing = YES;
     UIAlertView *alert = [[UIAlertView alloc] initWithTitle:NSLocalizedStringWithDefaultValue(@"AppSyncRequiredTitle", nil, [NSBundle mainBundle], @"AppSync Required", nil)
                                                     message:NSLocalizedStringWithDefaultValue(@"AppSyncRequiredMessage", nil, [NSBundle mainBundle], @"Please install AppSync Unified from Cydia before using Veteris to install apps. Reboot your device after installation.", nil)
                                                    delegate:VeterisSharedAppSyncAlertDelegate()
                                           cancelButtonTitle:NSLocalizedStringWithDefaultValue(@"AppSyncIgnore", nil, [NSBundle mainBundle], @"Ignore", nil)
                                           otherButtonTitles:NSLocalizedString(@"OK", nil), nil];
     [alert show];
+}
+
+static void VeterisShowAppSyncAlertIfNeeded(void) {
+    id ignoredAtValue = [[NSUserDefaults standardUserDefaults] objectForKey:VeterisAppSyncAlertIgnoreDateKey];
+    NSTimeInterval ignoredAt = [ignoredAtValue respondsToSelector:@selector(doubleValue)] ? [ignoredAtValue doubleValue] : 0.0;
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (ignoredAt > 0.0 && now - ignoredAt < VeterisAppSyncAlertIgnoreDuration) {
+        return;
+    }
+    VeterisShowAppSyncAlertForInstallIfNeeded();
 }
 
 static BOOL isiPad(void) {
@@ -235,6 +248,30 @@ static void VeterisShowForcedIPhoneLayoutAlertIfNeeded(void) {
                                  cancelButtonTitle:NSLocalizedString(@"OK", nil)
                                  otherButtonTitles:nil];
     }
+    [alert show];
+}
+
+BOOL VeterisAuthIsLoaded(void) {
+    uint32_t count = _dyld_image_count();
+    for (uint32_t i = 0; i < count; i++) {
+        const char *path = _dyld_get_image_name(i);
+        const char *name = path != NULL ? strrchr(path, '/') : NULL;
+        if (name != NULL && strcmp(name, "/VeterisAuth.dylib") == 0) {
+            return YES;
+        }
+    }
+    return NO;
+}
+
+static void VeterisShowHelperNotLoadedAlertIfNeeded(void) {
+    if (VeterisAuthIsLoaded()) {
+        return;
+    }
+    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:NSLocalizedStringWithDefaultValue(@"HelperNotLoadedTitle", nil, [NSBundle mainBundle], @"Tweaks Are Turned Off", nil)
+                                                    message:NSLocalizedStringWithDefaultValue(@"HelperNotLoadedMessage", nil, [NSBundle mainBundle], @"Veteris Helper is not loaded, so the Veteris server blocks this device. Your device is probably in Safe Mode or was started without Substrate. Leave Safe Mode or reboot your device, then open Veteris again. If this message stays, update or reinstall Veteris Helper in Cydia.", nil)
+                                                   delegate:nil
+                                          cancelButtonTitle:NSLocalizedString(@"OK", nil)
+                                          otherButtonTitles:nil];
     [alert show];
 }
 
@@ -548,6 +585,7 @@ static UIImage *VeterisTintedImage(UIImage *image, UIColor *color) {
     }
     VeterisShowAppSyncAlertIfNeeded();
     VeterisShowForcedIPhoneLayoutAlertIfNeeded();
+    VeterisShowHelperNotLoadedAlertIfNeeded();
 
 #ifdef DEBUG
     [DebugTextView attachToWindow:self.window];
@@ -732,6 +770,7 @@ void myExceptionHandler(NSException *exception)
             return NO;
         }
         debugLog(@"App container created");
+        VeterisShowAppSyncAlertForInstallIfNeeded();
         [YZQueueManager enqueueYZApplicationDownloaded:app];
         return YES;
     }

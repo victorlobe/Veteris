@@ -27,6 +27,7 @@
 #import "../../BBHTTP/Cocoa/BBURLProtocol.h"
 #import "BBHTTP/BBHTTPExecutor.h"
 #import "../YZApplication/YZApplication.h"
+#import "../YZQueue/YZQueueReactor.h"
 #import <arpa/inet.h>
 #import <netdb.h>
 
@@ -369,6 +370,11 @@ static void VAPISendDownloadPing(NSDictionary *fields) {
     }
     NSMutableDictionary *fields = [report mutableCopy];
     [fields setObject:event forKey:@"event"];
+    [fields setObject:VeterisAuthIsLoaded() ? @"1" : @"0" forKey:@"auth_loaded"];
+    NSNumber *helperResponds = [YZQueueReactor sharedInstance].helperResponds;
+    if (helperResponds != nil) {
+        [fields setObject:[helperResponds boolValue] ? @"1" : @"0" forKey:@"helper_loaded"];
+    }
     [fields setObject:application.bundleID ?: @"" forKey:@"bundle_id"];
     [fields setObject:application.name ?: @"" forKey:@"app_name"];
     [fields setObject:application.version ?: @"" forKey:@"version"];

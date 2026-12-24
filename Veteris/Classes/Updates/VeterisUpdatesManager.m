@@ -8,6 +8,7 @@
 
 #import "VeterisUpdatesManager.h"
 #import <UIKit/UIKit.h>
+#import "../../AppDelegate.h"
 #import "../AppInfo/AppInfo.h"
 #import "../Convenience/Convenience.h"
 #import "../ProtoStack.h"
@@ -260,6 +261,7 @@ static NSString *VeterisUpdatesBundleIDForVersion(Application *app, Version *ver
 #pragma mark - Installing
 
 - (void)installUpdates:(NSArray *)updates completion:(void (^)(NSUInteger failedCount))completion {
+    VeterisShowAppSyncAlertForInstallIfNeeded();
     [self installUpdates:[updates copy] fromIndex:0 failedCount:0 completion:completion];
 }
 

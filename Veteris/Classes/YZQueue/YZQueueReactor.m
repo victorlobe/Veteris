@@ -13,6 +13,10 @@ static BOOL YZQueueReactorHasBundleID(NSString *bundleId) {
     return [bundleId isKindOfClass:[NSString class]] && [bundleId length] > 0;
 }
 
+@interface YZQueueReactor ()
+@property (atomic, strong, readwrite) NSNumber *helperResponds;
+@end
+
 @implementation YZQueueReactor {
     NSNotificationCenter *_notificationCenter;
     YZQueueState *_state;
@@ -112,6 +116,7 @@ static BOOL YZQueueReactorHasBundleID(NSString *bundleId) {
             NSDictionary *reply = [center sendMessageAndReceiveReplyName:YZHelperMessageBackgroundWorkBegin userInfo:userInfo];
             id value = [reply isKindOfClass:[NSDictionary class]] ? [reply objectForKey:@"keepAlive"] : nil;
             keepsAlive = [value respondsToSelector:@selector(boolValue)] && [value boolValue];
+            self.helperResponds = [NSNumber numberWithBool:(value != nil)];
         } else {
             [center sendMessageName:YZHelperMessageBackgroundWorkEnd userInfo:userInfo];
         }

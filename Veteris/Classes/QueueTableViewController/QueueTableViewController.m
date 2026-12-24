@@ -226,6 +226,9 @@
         if (isDownloading) {
             [_queueState pauseRep:rep];
         } else if (isFailed || isPaused) {
+            if (isFailed && rep.installAfterDownload) {
+                VeterisShowAppSyncAlertForInstallIfNeeded();
+            }
             [_queueState retryRep:rep];
         } else {
             if (indexPath.section == YZRepStateInstalled) {

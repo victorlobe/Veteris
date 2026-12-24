@@ -26,13 +26,24 @@ static NSUInteger const VeterisSearchHistoryLimit = 10;
     NSMutableSet *_loadingIconURLs;
     NSUInteger _iconLoadGeneration;
     NSUInteger _searchGeneration;
+    UISearchDisplayController *searchController;
+}
+
+- (void)awakeFromNib {
+    [super awakeFromNib];
+    searchController = self.searchDisplayController;
+}
+
+- (void)unloadViewForced:(BOOL)forced {
 }
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    searchResults = [NSMutableArray array];
-    _searchHistory = [[self loadSearchHistory] mutableCopy];
-    _loadingIconURLs = [NSMutableSet set];
+    if (searchResults == nil) {
+        searchResults = [NSMutableArray array];
+        _searchHistory = [[self loadSearchHistory] mutableCopy];
+        _loadingIconURLs = [NSMutableSet set];
+    }
     self.historyTableView.dataSource = self;
     self.historyTableView.delegate = self;
     self.historyTableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
@@ -153,7 +164,7 @@ static NSUInteger const VeterisSearchHistoryLimit = 10;
             [searchResults removeAllObjects];
             [_loadingIconURLs removeAllObjects];
             _iconLoadGeneration++;
-            [self.searchDisplayController.searchResultsTableView reloadData];
+            [searchController.searchResultsTableView reloadData];
         }
     }
 }
@@ -165,7 +176,7 @@ static NSUInteger const VeterisSearchHistoryLimit = 10;
 }
 
 - (void)searchExecute {
-    NSString *searchText = [self normalizedSearchText:self.searchDisplayController.searchBar.text];
+    NSString *searchText = [self normalizedSearchText:searchController.searchBar.text];
     if ([searchText length] == 0) {
         return;
     }
@@ -181,7 +192,7 @@ static NSUInteger const VeterisSearchHistoryLimit = 10;
         searchResults = decodedResults ?: [NSMutableArray array];
         _iconLoadGeneration++;
         [_loadingIconURLs removeAllObjects];
-        [self.searchDisplayController.searchResultsTableView reloadData];
+        [searchController.searchResultsTableView reloadData];
     }];
 }
 
@@ -244,9 +255,9 @@ static NSUInteger const VeterisSearchHistoryLimit = 10;
         NSString *historySearch = [_searchHistory objectAtIndex:indexPath.row];
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
         [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(searchExecute) object:nil];
-        [self.searchDisplayController setActive:YES animated:NO];
-        self.searchDisplayController.searchBar.text = historySearch;
-        [self.searchDisplayController.searchBar becomeFirstResponder];
+        [searchController setActive:YES animated:NO];
+        searchController.searchBar.text = historySearch;
+        [searchController.searchBar becomeFirstResponder];
         [self addSearchHistoryEntry:historySearch];
         [self updateHistoryTableVisibility];
         [self searchExecute];
@@ -258,7 +269,7 @@ static NSUInteger const VeterisSearchHistoryLimit = 10;
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
         return;
     }
-    [self addSearchHistoryEntry:self.searchDisplayController.searchBar.text];
+    [self addSearchHistoryEntry:searchController.searchBar.text];
     [self performSegueWithIdentifier:@"SearchViewAppInfoPush" sender:suggestion];
 
     self.navigationController.navigationBarHidden = NO;
@@ -273,7 +284,7 @@ static NSUInteger const VeterisSearchHistoryLimit = 10;
 
 - (void)viewWillAppear:(BOOL)animated {
     [self.navigationController setNavigationBarHidden:YES];
-    for (SearchTableViewCell *cell in self.searchDisplayController.searchResultsTableView.visibleCells) {
+    for (SearchTableViewCell *cell in searchController.searchResultsTableView.visibleCells) {
         cell.getLabel.hidden = !VeterisShowGetLabels();
     }
 }

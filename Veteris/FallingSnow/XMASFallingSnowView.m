@@ -35,11 +35,6 @@
 
 
 - (void)beginSnowAnimation {
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
-    
-    // Clean up if we go to the background as CABasicAnimations tend to do odd things then
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(endSnowAnimationFromNotification:) name:UIApplicationDidEnterBackgroundNotification object:nil];
-
     // Prepare Rotation Animation
     CABasicAnimation *rotationAnimation = [CABasicAnimation animationWithKeyPath:@"transform.rotation.y"];
     rotationAnimation.repeatCount       = HUGE_VALF;
@@ -70,14 +65,7 @@
 }
 
 
-- (void)endSnowAnimationFromNotification:(NSNotification *)notification {
-    [self endSnowAnimation];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(beginSnowAnimation) name:UIApplicationDidBecomeActiveNotification object:nil];
-}
-
-
 - (void)endSnowAnimation {
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
     for (UIImageView *flake in self.flakesArray) {
         [flake removeFromSuperview];
     }

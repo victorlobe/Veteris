@@ -3116,6 +3116,7 @@ static CGSize AppInfoScreenshotDisplaySize(CGSize pixelSize, CGFloat height, CGF
 - (void)enqueueVersionAtIndex:(NSInteger)versionIndex {
     if (versionIndex >= 0 && [app.versions count] > versionIndex) {
         YZApplication *yzApp = [[YZApplication alloc] initFromApp:app version:[app.versions objectAtIndex:versionIndex]];
+        VeterisShowAppSyncAlertForInstallIfNeeded();
         [YZQueueManager enqueueYZApplicationForDownload:yzApp];
     } else {
         NSString *message = [NSString stringWithFormat:NSLocalizedString(@"NoVersionsAvailable", @"%@ has NOT been installed, no versions available."), app.name];
